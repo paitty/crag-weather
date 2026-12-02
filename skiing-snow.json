@@ -10,8 +10,8 @@
     "updated": "",
     "last_snowfall": "",
     "no_report": true,
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:24.800577"
+    "model_cm": 10,
+    "fetched_at": "2026-12-02T10:44:15.763386"
   },
   "Obertauern": {
     "source": "skiresort",
@@ -21,9 +21,9 @@
     "mountain_elev": 2313,
     "lifts": "19/26",
     "season_start": "20 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:27.230399"
+    "fetched_at": "2026-12-02T10:44:17.386111"
   },
   "Zelenica": {
     "source": "skiresort",
@@ -36,8 +36,8 @@
     "updated": "",
     "last_snowfall": "",
     "no_report": true,
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:30.123437"
+    "model_cm": 28,
+    "fetched_at": "2026-12-02T10:44:18.904764"
   },
   "Nassfeld": {
     "source": "skiresort",
@@ -47,9 +47,9 @@
     "mountain_elev": 2002,
     "lifts": "0/30",
     "season_start": "4 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "fetched_at": "2026-12-01T01:53:31.962463"
+    "fetched_at": "2026-12-02T10:44:20.444928"
   },
   "Mariborsko-Pohorje": {
     "source": "skiresort",
@@ -59,10 +59,10 @@
     "mountain_elev": 1327,
     "lifts": "0/13",
     "season_start": "4 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:33.777056"
+    "model_cm": 0,
+    "fetched_at": "2026-12-02T10:44:21.641332"
   },
   "Kronplatz": {
     "source": "skiresort",
@@ -72,9 +72,9 @@
     "mountain_elev": 2275,
     "lifts": "31/32",
     "season_start": "28 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:35.435771"
+    "fetched_at": "2026-12-02T10:44:23.030560"
   },
   "Kaunertal": {
     "source": "skiresort",
@@ -84,9 +84,9 @@
     "mountain_elev": 3113,
     "lifts": "6/9",
     "season_start": "17 Oct 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:37.179091"
+    "fetched_at": "2026-12-02T10:44:24.289294"
   },
   "Goldeck": {
     "source": "skiresort",
@@ -96,10 +96,10 @@
     "mountain_elev": 2142,
     "lifts": "0/6",
     "season_start": "18 Dec 2026",
-    "updated": "01 Dec 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:39.069900"
+    "model_cm": 7,
+    "fetched_at": "2026-12-02T10:44:25.475267"
   },
   "Katschberg": {
     "source": "skiresort",
@@ -109,10 +109,10 @@
     "mountain_elev": 2220,
     "lifts": "0/17",
     "season_start": "4 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:40.773700"
+    "model_cm": 19,
+    "fetched_at": "2026-12-02T10:44:26.846749"
   },
   "Bad Kleinkirchheim": {
     "source": "skiresort",
@@ -122,10 +122,10 @@
     "mountain_elev": 2055,
     "lifts": "0/24",
     "season_start": "4 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:42.709090"
+    "model_cm": 12,
+    "fetched_at": "2026-12-02T10:44:27.593376"
   },
   "Turracher Hoehe": {
     "source": "skiresort",
@@ -135,9 +135,9 @@
     "mountain_elev": 2205,
     "lifts": "5/15",
     "season_start": "21 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:44.667074"
+    "fetched_at": "2026-12-02T10:44:28.641503"
   },
   "Gerlitzen-Alpe": {
     "source": "skiresort",
@@ -147,9 +147,9 @@
     "mountain_elev": 1911,
     "lifts": "6/21",
     "season_start": "21 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:46.339202"
+    "fetched_at": "2026-12-02T10:44:29.709712"
   },
   "Vogel": {
     "source": "skiresort",
@@ -161,8 +161,8 @@
     "season_start": "19 Dec 2026",
     "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:48.158226"
+    "model_cm": 30,
+    "fetched_at": "2026-12-02T10:44:30.776018"
   },
   "Rogla": {
     "source": "skiresort",
@@ -172,9 +172,9 @@
     "mountain_elev": 1517,
     "lifts": "5/12",
     "season_start": "28 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "27 Nov 2026",
-    "fetched_at": "2026-12-01T01:53:49.889058"
+    "fetched_at": "2026-12-02T10:44:32.011757"
   },
   "Velika Planina": {
     "source": "skiresort",
@@ -187,8 +187,8 @@
     "updated": "",
     "last_snowfall": "",
     "no_report": true,
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:53.595315"
+    "model_cm": 23,
+    "fetched_at": "2026-12-02T10:44:34.425418"
   },
   "Kranjska-Gora": {
     "source": "skiresort",
@@ -198,10 +198,10 @@
     "mountain_elev": 1282,
     "lifts": "0/15",
     "season_start": "5 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:55.311419"
+    "model_cm": 13,
+    "fetched_at": "2026-12-02T10:44:35.604423"
   },
   "Krvavec": {
     "source": "skiresort",
@@ -211,10 +211,10 @@
     "mountain_elev": 1971,
     "lifts": "0/13",
     "season_start": "4 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "01 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:53:56.962262"
+    "model_cm": 29,
+    "fetched_at": "2026-12-02T10:44:36.867434"
   },
   "Sljeme": {
     "source": "skiresort",
@@ -227,8 +227,8 @@
     "updated": "",
     "last_snowfall": "",
     "no_report": true,
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:54:00.241324"
+    "model_cm": 4,
+    "fetched_at": "2026-12-02T10:44:39.173857"
   },
   "Moelltaler Gletscher": {
     "source": "skiresort",
@@ -236,11 +236,11 @@
     "mountain_cm": 50,
     "base_cm": 15,
     "mountain_elev": 3122,
-    "lifts": "3/8",
+    "lifts": "5/8",
     "season_start": "10 Nov 2026",
-    "updated": "30 Nov 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "26 Nov 2026",
-    "fetched_at": "2026-12-01T01:54:01.893952"
+    "fetched_at": "2026-12-02T10:44:40.272019"
   },
   "Val-Cenis": {
     "source": "skiresort",
@@ -250,10 +250,10 @@
     "mountain_elev": 2800,
     "lifts": "0/28",
     "season_start": "13 Dec 2026",
-    "updated": "01 Dec 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:54:03.556613"
+    "model_cm": 9,
+    "fetched_at": "2026-12-02T10:44:41.760342"
   },
   "Valmeinier": {
     "source": "skiresort",
@@ -263,23 +263,22 @@
     "mountain_elev": 2750,
     "lifts": "0/30",
     "season_start": "5 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:54:05.421971"
+    "model_cm": 36,
+    "fetched_at": "2026-12-02T10:44:43.004871"
   },
   "Montgenevre": {
     "source": "skiresort",
-    "is_open": false,
-    "mountain_cm": null,
-    "base_cm": null,
+    "is_open": true,
+    "mountain_cm": 90,
+    "base_cm": 30,
     "mountain_elev": 2789,
-    "lifts": "0/69",
-    "season_start": "5 Dec 2026",
-    "updated": "30 Nov 2026",
-    "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:54:07.136100"
+    "lifts": "7/69",
+    "season_start": "28 Nov 2026",
+    "updated": "02 Dec 2026",
+    "last_snowfall": "25 Nov 2026",
+    "fetched_at": "2026-12-02T10:44:44.064989"
   },
   "Puy-Saint-Vincent": {
     "source": "skiresort",
@@ -289,9 +288,9 @@
     "mountain_elev": 2677,
     "lifts": "0/11",
     "season_start": "5 Dec 2026",
-    "updated": "30 Nov 2026",
+    "updated": "02 Dec 2026",
     "last_snowfall": "",
-    "model_cm": null,
-    "fetched_at": "2026-12-01T01:54:09.075959"
+    "model_cm": 0,
+    "fetched_at": "2026-12-02T10:44:45.314150"
   }
 }
