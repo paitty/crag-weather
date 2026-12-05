@@ -7,6 +7,7 @@ import requests
 import folium
 import pandas as pd
 import folium.plugins as plugins
+import generate_snow_html
 
 def get_next_weekday(startdate, weekday):
     """
@@ -195,6 +196,9 @@ SNOW_STALE_ICON = '⚠️'
 SNOW_REPORT_OLD_DAYS = 2
 SKIRESORT_URL = 'https://www.skiresort.com/en/ski-resort/{}/snow-report/'
 DEFAULT_RATING = 0
+# Ski score penalty for the weekend snow verdict (0-100, higher is better)
+# from generate_snow_html: icy/slushy adds up to this many points.
+SNOW_QUALITY_WEIGHT = 100
 
 def load_snow_cache():
     try:
@@ -360,7 +364,7 @@ def createTable():
     if type_activity=='climbing':
         table_names=['Crag']+days_of_the_week+['Temp','Rain','Wind','Distance','Yr.no','Windy','plezanje.net','theCrag','Maps','Waze','Rating']
     elif type_activity=='skiing':
-        table_names=['Crag']+days_of_the_week+['Temp','Rain','Wind','Snow_mountain','Snow_valley','Open','Snow_report','Distance','Yr.no','Windy','Snow report','Maps','Waze','Rating']
+        table_names=['Crag']+days_of_the_week+['Temp','Rain','Wind','Conditions','Snow_mountain','Snow_valley','Open','Snow_report','Distance','Yr.no','Windy','Snow report','Maps','Waze','Rating']
     
     
     
@@ -421,6 +425,13 @@ def createTable():
                 new_link.string='plezanje.net'
                 new_link.attrs['href'] = 'https://plezanje.net/plezalisce/'+key.replace('(','').replace(')','').replace(' ','-').lower()
                 new_link.attrs['target'] = '_blank'
+                new_tag.append(new_link)
+            elif col == 'Conditions':
+                new_tag.attrs['data-sort'] = str(weather[key].get('Conditions_sort', -1))
+                new_link = soup.new_tag('a')
+                new_link.string = weather[key]['Conditions']
+                new_link.attrs['href'] = 'snow.html'
+                new_link.attrs['title'] = weather[key].get('Conditions_why', '')
                 new_tag.append(new_link)
             elif col == 'Snow report':
                 new_link=soup.new_tag('a')
@@ -523,6 +534,14 @@ def create_weather():
         weather[key]['Score']+=20*avg_wind
         weather[key]['Score']+=5*max_wind
         weather[key]['Score']+=15*max(0, avg_temp-25)
+        quality = snow_quality.get(key)
+        if quality:
+            weather[key]['Conditions'] = quality['icons'] + ' ' + str(quality['score'])
+            weather[key]['Conditions_sort'] = quality['score']
+            weather[key]['Conditions_why'] = quality['why']
+            weather[key]['Score'] += SNOW_QUALITY_WEIGHT * (100 - quality['score']) / 100
+        else:
+            weather[key]['Conditions'] = '–'
     return weather
 
 def create_day_style():
@@ -742,6 +761,13 @@ for type_activity in ['skiing', 'climbing']:
     with open(location_file) as f:
         locations = json.load(f)
     
+    snow_quality = {}
+    if type_activity == 'skiing':
+        try:
+            snow_quality = generate_snow_html.run()
+        except Exception as e:
+            print(f'[snow] snow page failed, ranking without it: {e}')
+
     weather = create_weather()
 
     climbing_day_style = create_day_style()
@@ -756,6 +782,7 @@ for type_activity in ['skiing', 'climbing']:
     header_next_weekend = get_next_weekend_short()
 
     multipitch_filter_html = ""
+    snow_formula = '+ (100 &minus; weekend snow quality) ' if type_activity == 'skiing' else ''
     if type_activity == 'climbing':
         multipitch_filter_html = """<label class="filter-label">
             <input type="checkbox" id="hideClosedCheckbox" onchange="searchTable()">
@@ -1040,12 +1067,12 @@ for type_activity in ['skiing', 'climbing']:
                 <br>
                 Based on yr.no API
                 <br>
-                Score = 0.5 &times; distance (min) + 10 &times; rain (mm) + 20 &times; avg wind (m/s) + 5 &times; max wind (m/s) + 15 &times; heat above 25&deg; &minus; 20 &times; your rating &mdash; lower is better
+                Score = 0.5 &times; distance (min) + 10 &times; rain (mm) + 20 &times; avg wind (m/s) + 5 &times; max wind (m/s) + 15 &times; heat above 25&deg; {snow_formula}&minus; 20 &times; your rating &mdash; lower is better
             </p>
             {multipitch_filter_html}
             <br>
             <a class="feature-btn" href="https://github.com/paitty/crag-weather/issues/new?title=Feature+request%3A+&labels=enhancement" target="_blank">💡 Suggest a new feature</a>
-            {'<a class="feature-btn" href="dryness.html">💧 Is the rock dry?</a>' if type_activity == 'climbing' else ''}
+            {'<a class="feature-btn" href="dryness.html">💧 Is the rock dry?</a>' if type_activity == 'climbing' else '<a class="feature-btn" href="snow.html">❄️ How&#39;s the snow?</a>'}
         </div>
     </body>
     </html>

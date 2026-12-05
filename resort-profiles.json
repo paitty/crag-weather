@@ -1,0 +1,30 @@
+{
+  "_help": "Per-resort profile for the snow model (generate_snow_html.py). Any resort missing here uses the defaults. elevation: altitude in metres the forecast is computed for - use roughly mid-mountain, not the valley base (the resort coordinates are often the village). Values below are approximate mid-mountain altitudes, tune as needed. aspect: N, NE, E, SE, S, SW, W, NW - which way the main slopes face (north keeps powder and stays icy longer, south softens earlier); leave null if mixed.",
+  "_defaults": {
+    "elevation": null,
+    "aspect": null
+  },
+  "Celimbasa": {"elevation": 1250},
+  "Obertauern": {"elevation": 1950},
+  "Zelenica": {"elevation": 1450},
+  "Nassfeld": {"elevation": 1650},
+  "Mariborsko-Pohorje": {"elevation": 1050},
+  "Kronplatz": {"elevation": 1750},
+  "Kaunertal": {"elevation": 2900},
+  "Goldeck": {"elevation": 1800},
+  "Katschberg": {"elevation": 1700},
+  "Bad Kleinkirchheim": {"elevation": 1550},
+  "Turracher Hoehe": {"elevation": 1800},
+  "Gerlitzen-Alpe": {"elevation": 1600},
+  "Vogel": {"elevation": 1600},
+  "Rogla": {"elevation": 1450},
+  "Velika Planina": {"elevation": 1550},
+  "Kranjska-Gora": {"elevation": 1000},
+  "Krvavec": {"elevation": 1700},
+  "Sljeme": {"elevation": 950},
+  "Moelltaler Gletscher": {"elevation": 2600},
+  "Val-Cenis": {"elevation": 2000},
+  "Valmeinier": {"elevation": 2050},
+  "Montgenevre": {"elevation": 2100},
+  "Puy-Saint-Vincent": {"elevation": 2000}
+}
