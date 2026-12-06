@@ -41,9 +41,9 @@ To test a change:
 2. Trigger the workflow manually: `.github/workflows/main.yml` has a
    `workflow_dispatch` trigger (added specifically for this) — use the
    GitHub Actions API/MCP tools to dispatch it on the feature branch.
-3. The `deploy` job **will fail on any branch except `main`** — GitHub
-   Pages' environment protection rules restrict deploys to `main` only.
-   This is expected, not a bug; only check the `build` job's result.
+3. The `deploy` job is **skipped on any branch except `main`** (via an
+   `if:` in the workflow) — GitHub Pages' environment protection rules
+   restrict deploys to `main` only. Only check the `build` job's result.
 4. Once `build` succeeds, fetch the regenerated files (e.g.
    `build_outputs_folder/climbing_detail_footprint.html`,
    `skiing_detail_footprint.html`) via `raw.githubusercontent.com/<owner>/<repo>/<branch-or-sha>/<path>`

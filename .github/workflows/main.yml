@@ -52,6 +52,9 @@ jobs:
 
   # Deployment job
   deploy:
+    # GitHub Pages' environment protection only allows deploys from main;
+    # skip it on test runs of other branches instead of failing the run.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
