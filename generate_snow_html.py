@@ -36,11 +36,12 @@ HOURLY_VARS = ['temperature_2m', 'snowfall', 'rain', 'wind_speed_10m', 'wind_gus
                'cloud_cover_low', 'visibility', 'shortwave_radiation']
 
 STATES = {
-    'powder': ('❄️', 'Powder', 100),
-    'good':   ('✅', 'Good', 80),
-    'soft':   ('🌤️', 'Soft', 70),
-    'slush':  ('💦', 'Slushy', 40),
-    'icy':    ('🧊', 'Icy', 30),
+    'powder': ('❄️', 'Powder'),
+    'good':   ('✅', 'Good'),
+    'soft':   ('🌤️', 'Soft'),
+    'firm':   ('🟦', 'Firm'),
+    'slush':  ('💦', 'Slushy'),
+    'icy':    ('🧊', 'Icy'),
 }
 
 
@@ -171,6 +172,8 @@ def run_model(hourly, profile):
                 softened by the next melt, slowly broken up by grooming.
     """
     fresh = wet = ice = 0.0
+    wet_event = None      # the thaw / rain / sun spell that put water into the surface
+    ice_cause = ''
     rows = []
     for i, ts in enumerate(hourly['time']):
         t = datetime.fromisoformat(ts)
@@ -196,6 +199,12 @@ def run_model(hourly, profile):
             melt += 0.03 * temp
         if temp > -1:                             # winter sun barely melts cold snow
             melt += 0.0002 * sw * sun_factor(profile['aspect'], t.hour)
+        if rain > 0.1 or melt > 0:
+            if wet_event is None or t - wet_event['last'] > timedelta(hours=12):
+                wet_event = {'start': t, 'last': t, 'peak': temp, 'rain': 0.0, 'refreeze': 0.0}
+            wet_event['last'] = t
+            wet_event['peak'] = max(wet_event['peak'], temp)
+            wet_event['rain'] += rain
         if melt > 0:
             wet = min(1.0, wet + melt)
             ice = max(0.0, ice - melt)            # crust softens into spring snow
@@ -206,16 +215,32 @@ def run_model(hourly, profile):
             frozen = min(wet, 0.05 * -temp)
             wet -= frozen
             ice = min(1.0, ice + frozen)
+            if wet_event:
+                wet_event['refreeze'] = min(wet_event['refreeze'], temp)
+                ice_cause = describe_crust(wet_event)
         if melt == 0 and snow == 0:
             ice *= 0.99                           # grooming slowly breaks up the crust
+        if ice < 0.05:
+            ice_cause = ''
 
         fresh *= 0.985                            # settling
         if wind >= 8:
             fresh *= 0.9                          # wind-packed / blown off
 
         rows.append({'time': t, 'temp': temp, 'snow': snow, 'rain': rain, 'gust': gust,
-                     'cloud': cloud, 'vis': vis, 'fresh': fresh, 'wet': wet, 'ice': ice})
+                     'cloud': cloud, 'vis': vis, 'fresh': fresh, 'wet': wet, 'ice': ice,
+                     'ice_cause': ice_cause})
     return rows
+
+
+def describe_crust(event):
+    if event['rain'] >= 1:
+        what = f"{event['rain']:.0f} mm rain"
+    elif event['peak'] > 0.5:
+        what = f"thaw to {event['peak']:+.0f}°"
+    else:
+        what = 'sun'
+    return f"crust from {what} {DAYS[event['start'].weekday()]}, refroze at {event['refreeze']:.0f}°"
 
 
 def surface_state(r):
@@ -223,11 +248,26 @@ def surface_state(r):
         return 'slush'
     if r['fresh'] >= POWDER_CM:
         return 'powder'
-    if r['ice'] >= 0.4:
+    if r['ice'] >= 0.6:
         return 'icy'
+    if r['ice'] >= 0.3:
+        return 'firm'
     if r['wet'] >= 0.2:
         return 'soft'
     return 'good'
+
+
+def surface_score(r):
+    """0-100, changing gradually with the surface so a slightly warmer thaw
+    costs a few points, not a jump from good to icy. Packed snow is 80, up to
+    100 with 10 cm of powder, down to 30 for a full ice crust or deep slush."""
+    score = 80.0
+    if r['fresh'] > 3:
+        score += min(20.0, (r['fresh'] - 3) * 20 / (POWDER_CM - 3))
+    score -= 50 * r['ice']
+    wet = r['wet']
+    score -= 20 * wet if wet <= 0.5 else 10 + 60 * (wet - 0.5)
+    return score
 
 
 def explain(rows, i):
@@ -250,7 +290,8 @@ def half_verdict(rows, index, day, hour, window):
     if i is None:
         return None
     state = surface_state(rows[i])
-    emoji, label, score = STATES[state]
+    emoji, label = STATES[state]
+    score = surface_score(rows[i])
     hours = [rows[index[day.replace(hour=h)]] for h in window if day.replace(hour=h) in index] or [rows[i]]
     flags = []
     gust = max(r['gust'] for r in hours)
@@ -271,7 +312,9 @@ def half_verdict(rows, index, day, hour, window):
         flags.append(('🥶', f'very cold ({tmin:.0f}°)'))
         score -= 5
     why, _ = explain(rows, i)
-    return {'state': state, 'emoji': emoji, 'label': label, 'score': max(0, min(100, score)),
+    if state in ('firm', 'icy') and rows[i]['ice_cause']:
+        why = rows[i]['ice_cause'] + ', ' + why
+    return {'state': state, 'emoji': emoji, 'label': label, 'score': round(max(0, min(100, score))),
             'why': why, 'flags': flags}
 
 
@@ -420,6 +463,7 @@ td.na {{ color:#999; }}
 .half.good   {{ background:#e3f4e1; }}
 .half.soft   {{ background:#f1f6d8; }}
 .half.slush  {{ background:#fff0d6; }}
+.half.firm   {{ background:#e3ecf4; }}
 .half.icy    {{ background:#e6e3f4; }}
 .hl {{ font-size:10px; color:#607d8b; }}
 .why {{ font-size:11px; color:#607d8b; white-space:normal; min-width:120px; max-width:170px; line-height:1.3; margin-top:2px; }}
@@ -471,9 +515,10 @@ function filterRows() {{
     <ul>
       <li>Runs an hour-by-hour model of the snow surface over the last {PAST_DAYS} days and the next {FORECAST_DAYS}, at each resort's mid-mountain altitude (set in resort-profiles.json).</li>
       <li><b>❄️ Powder:</b> {POWDER_CM}+ cm of fresh snow that hasn't been warmed, rained on or wind-packed yet. Fresh snow settles over a day or two.</li>
-      <li><b>🧊 Icy:</b> the surface got wet (thaw, rain, strong sun) and then refroze. New snow covers it; grooming slowly breaks it up.</li>
+      <li><b>🟦 Firm / 🧊 Icy:</b> the surface got wet (thaw, rain, strong sun) and then refroze - firm after a mild thaw, icy after a real thaw or rain. The cell says which thaw or rain caused it. New snow covers it; grooming slowly breaks it up.</li>
       <li><b>💦 Slushy:</b> air above 0° or sun soaking the surface right now. <b>🌤️ Soft:</b> a little softened - often nice spring snow in the afternoon after an icy morning.</li>
       <li><b>✅ Good:</b> cold packed / groomed snow, nothing special happening.</li>
+      <li>The score moves gradually: packed snow is 80, up to 100 with fresh powder, down towards 30 as the crust gets harder or the slush deeper.</li>
       <li>Deducted: 💨 gusts over 45 km/h (-10) or over 60 km/h when lifts may close (-30), 🌫️ low cloud, snowfall or fog - flat light (-15), 🥶 below -15° (-5).</li>
       <li>The weekend average feeds the ranking on the ski weather page. It's a model - snowmaking, grooming and local showers can still surprise you.</li>
     </ul>
