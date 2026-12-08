@@ -23,7 +23,7 @@ PROFILES_FILE = 'crag-profiles.json'
 OUTPUT_FILE = 'build_outputs_folder/dryness.html'
 TIMEZONE = 'Europe/Zagreb'
 PAST_DAYS = 5
-FORECAST_DAYS = 5
+FORECAST_DAYS = 8        # today + 7: always includes the whole coming weekend
 CHECK_HOUR = 11          # the hour of each day we report ("is it dry at 11:00?")
 MAX_WATER = 3.0          # mm - water a wall holds; the rest runs off
 
@@ -235,7 +235,11 @@ def build_rows(crags, weather):
 
 def weekend_best(check_days, crag_rows):
     """Best crag for the coming Sat/Sun: driest, then closest."""
-    idx = [i for i, d in enumerate(check_days) if d.weekday() >= 5] or [0]
+    # Only the coming weekend - with 8 days shown, Fri/Sat runs also reach the
+    # following Saturday, which shouldn't win the headline.
+    first = next((i for i, d in enumerate(check_days) if d.weekday() >= 5), None)
+    idx = [i for i in (first, first + 1)
+           if i < len(check_days) and check_days[i].weekday() >= 5] if first is not None else [0]
     best = None
     for row in crag_rows:
         for i in idx:
