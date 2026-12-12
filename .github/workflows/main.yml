@@ -35,6 +35,7 @@ jobs:
         run: |
           python generate_crag_weather_html.py
           python generate_dryness_html.py || echo "dryness page failed, keeping previous version"
+          python generate_ski_touring_html.py || echo "ski touring page failed, keeping previous version"
           date > generated.txt
           git config user.name github-actions
           git config user.email github-actions@github.com

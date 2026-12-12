@@ -1,5 +1,5 @@
 {
-  "_note": "Markers read off a photo of a guidebook map (Julian Alps / Karavanke / Kamnik-Savinja Alps). px = pixel position in the 1024x576 photo. Coordinates are georeferenced from the photo and are approximate (about 2-4 km).",
+  "_note": "Ski tours in Slovenia (blue = easy, red = medium, black = difficult), read off a photo of a ski touring guidebook map (Julian Alps / Karavanke / Kamnik-Savinja Alps). px = pixel position in the 1024x576 photo. Coordinates are georeferenced from the photo and are approximate (about 2-4 km).",
   "points": [
     {
       "n": 1,
