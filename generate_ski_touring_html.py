@@ -133,7 +133,9 @@ details li { margin:3px 0; }
   <h1>Ski touring in Slovenia</h1>
   <p>__NTOURS__ tours from a ski touring guidebook: Slovenian pre-Alps, Kamnik-Savinja Alps, Karavanke, Julian Alps,
      and neighbouring Austria/Italy. Updated on __UPDATED__
-     <br>Snow: ARSO stations, measured __SNOWTIME__ UTC &middot; Avalanche danger: ARSO/EAWS bulletins, valid until __AVALTIME__ UTC</p>
+     <br>Snow: <a href="https://vreme.arso.gov.si/sneg/tabela" target="_blank">ARSO snow stations</a>, measured __SNOWTIME__ UTC
+     &middot; Avalanche danger: <a href="https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/" target="_blank">ARSO avalanche bulletin</a>
+     (<a href="https://www.avalanches.org/" target="_blank">EAWS map</a> for Austria/Italy), valid until __AVALTIME__ UTC</p>
   <div class="filters">
     <label>Search<input type="search" id="fSearch" placeholder="name or number" oninput="apply()"></label>
     <label>Area<select id="fRegion" onchange="apply()"><option value="">All areas</option>__REGIONS__</select></label>
@@ -225,7 +227,11 @@ function popupFor(n, tours) {
   const stTxt = st ? `Snow station ${esc(st.station)} (${st.station_alt} m): ${st.station_cm} cm` + (st.station_new ? `, ${st.station_new} cm new` : '') + '<br>' : '';
   const yr = `https://www.yr.no/en/forecast/daily-table/${m.lat.toFixed(4)},${m.lon.toFixed(4)}`;
   const drive = m.Distance != null ? `Drive from Zagreb: ~${hm(m.Distance)} &middot; ` : '';
-  return `<table>${rows}</table>${stTxt}${drive}<a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
+  const reg = m.avalanche_region || '';
+  const bull = reg.startsWith('SI') ? 'https://meteo.arso.gov.si/met/sl/weather/bulletin/mountain/avalanche/bulletin/' : 'https://www.avalanches.org/';
+  const srcTxt = `<a href="https://vreme.arso.gov.si/sneg/tabela" target="_blank">Snow data</a> &middot; `
+    + (reg ? `<a href="${bull}" target="_blank">Avalanche bulletin</a> (${esc(reg)}) &middot; ` : '');
+  return `<table>${rows}</table>${stTxt}${drive}${srcTxt}<a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
 }
 
 let sortKey = 'num', sortAsc = true;
