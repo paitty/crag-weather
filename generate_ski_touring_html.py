@@ -40,6 +40,20 @@ RIGHT_ANCHORS = {
     'Grintovec': (714, 308, 46.3575, 14.5358),
 }
 
+# Well-known summits whose tour marker is on the map photo: marker number -> (lat, lon, name).
+# Their markers are put on the summit, and they also serve as extra reference
+# points for the fit, which mostly helps the markers near the photo's edges.
+SUMMITS = {
+    4: (46.1633, 14.1144, 'Blegoš'), 6: (46.1720, 13.9660, 'Porezen'),
+    12: (46.4111, 14.7378, 'Raduha'), 16: (46.3575, 14.5358, 'Grintovec'),
+    21: (46.3497, 14.4031, 'Storžič'), 23: (46.4892, 14.7728, 'Peca'),
+    25: (46.5039, 14.4881, 'Hochobir'), 35: (46.4342, 14.1747, 'Stol'),
+    43: (46.4964, 13.9330, 'Dovška Baba'), 64: (46.3783, 13.8367, 'Triglav'),
+    83: (46.2667, 13.6583, 'Krn'), 88: (46.4400, 13.6544, 'Mangart'),
+    109: (46.6031, 13.6717, 'Dobratsch'), 116: (46.9431, 13.7936, 'Königsstuhl'),
+    118: (46.8775, 13.7139, 'Rosennock'),
+}
+
 COLORS = {'blue': '#1f78b4', 'red': '#c8323c', 'black': '#2b2b2b'}
 
 
@@ -51,10 +65,16 @@ def fit_affine(anchors):
 
 
 def georeference(points):
-    left, right = fit_affine(LEFT_ANCHORS), fit_affine(RIGHT_ANCHORS)
+    px = {p['n']: p['px'] for p in points}
+    summit_anchors = {name: (*px[n], lat, lon) for n, (lat, lon, name) in SUMMITS.items() if n in px}
+    left = fit_affine({**LEFT_ANCHORS, **{k: v for k, v in summit_anchors.items() if v[0] < SPINE_X}})
+    right = fit_affine({**RIGHT_ANCHORS, **{k: v for k, v in summit_anchors.items() if v[0] >= SPINE_X}})
     for p in points:
         if 'location' in p:  # placed by hand (marker off the edge of the map photo)
             p['lat'], p['lon'] = p['location']
+            continue
+        if p['n'] in SUMMITS:
+            p['lat'], p['lon'] = SUMMITS[p['n']][:2]
             continue
         x, y = p['px']
         lat, lon = np.array([x, y, 1]) @ (left if x < SPINE_X else right)
@@ -138,7 +158,7 @@ details li { margin:3px 0; }
       <li><b>Drive</b> = approximate driving time from Zagreb to the marker (OSRM router, same as the climbing/skiing tables). Tours without a marker have none and are hidden when that filter is set.</li>
       <li><b>Height</b> = top of the tour, <b>ascent</b> = height gain, <b>time</b> = ascent time (h:mm), <b>season</b> = best period in the book.</li>
       <li>Variants such as 5a or 13b start from the same area and share the marker of the main tour.</li>
-      <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1 and 2 (Snežnik) are south of the map's edge and were placed by hand; tour 3 is also south of the edge and its marker is only approximate. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
+      <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1 and 2 (Snežnik) are south of the map's edge and were placed by hand; tour 3 (Javornik) was placed by hand too. Markers of well-known summits (Triglav, Grintovec, Mangart, Stol, Peca...) sit on the summit. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
       <li>Tap a tour name in the table to show it on the map.</li>
     </ul>
   </details>
@@ -157,7 +177,21 @@ details li { margin:3px 0; }
 <script>
 const TOURS = __TOURS__;
 const MARKERS = __MARKERS__;
-const COLORS = {blue:'#1f78b4', red:'#c8323c', black:'#2b2b2b'};
+const # Well-known summits whose tour marker is on the map photo: marker number -> (lat, lon, name).
+# Their markers are put on the summit, and they also serve as extra reference
+# points for the fit, which mostly helps the markers near the photo's edges.
+SUMMITS = {
+    4: (46.1633, 14.1144, 'Blegoš'), 6: (46.1720, 13.9660, 'Porezen'),
+    12: (46.4111, 14.7378, 'Raduha'), 16: (46.3575, 14.5358, 'Grintovec'),
+    21: (46.3497, 14.4031, 'Storžič'), 23: (46.4892, 14.7728, 'Peca'),
+    25: (46.5039, 14.4881, 'Hochobir'), 35: (46.4342, 14.1747, 'Stol'),
+    43: (46.4964, 13.9330, 'Dovška Baba'), 64: (46.3783, 13.8367, 'Triglav'),
+    83: (46.2667, 13.6583, 'Krn'), 88: (46.4400, 13.6544, 'Mangart'),
+    109: (46.6031, 13.6717, 'Dobratsch'), 116: (46.9431, 13.7936, 'Königsstuhl'),
+    118: (46.8775, 13.7139, 'Rosennock'),
+}
+
+COLORS = {blue:'#1f78b4', red:'#c8323c', black:'#2b2b2b'};
 const MONTHS = ['Dec','Jan','Feb','Mar','Apr','May','Jun'];
 const GRADE_EN = {L:'easy', N:'moderate', P:'fairly difficult', T:'difficult', Z:'very difficult', I:'extremely difficult'};
 const gradeTxt = g => `<b>${esc(g)}</b> <span class="muted">${GRADE_EN[g[0]]}</span>`;
