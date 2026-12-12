@@ -8,8 +8,11 @@
         694,
         525
       ],
-      "note": "Arrow points south: actual location is off the map edge, further south",
-      "Distance": 98.4
+      "note": "Placed by hand: Snežnik (1796 m), west side where the route from Sviščaki comes up. Not read from the map photo",
+      "location": [
+        45.5886,
+        14.4383
+      ]
     },
     {
       "n": 2,
@@ -18,8 +21,11 @@
         709,
         525
       ],
-      "note": "Arrow points south: actual location is off the map edge, further south",
-      "Distance": 96.0
+      "note": "Placed by hand: Snežnik (1796 m), north side. Not read from the map photo",
+      "location": [
+        45.5975,
+        14.447
+      ]
     },
     {
       "n": 3,

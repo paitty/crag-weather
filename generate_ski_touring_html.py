@@ -53,6 +53,9 @@ def fit_affine(anchors):
 def georeference(points):
     left, right = fit_affine(LEFT_ANCHORS), fit_affine(RIGHT_ANCHORS)
     for p in points:
+        if 'location' in p:  # placed by hand (marker off the edge of the map photo)
+            p['lat'], p['lon'] = p['location']
+            continue
         x, y = p['px']
         lat, lon = np.array([x, y, 1]) @ (left if x < SPINE_X else right)
         p['lat'], p['lon'] = round(float(lat), 5), round(float(lon), 5)
@@ -135,7 +138,7 @@ details li { margin:3px 0; }
       <li><b>Drive</b> = approximate driving time from Zagreb to the marker (OSRM router, same as the climbing/skiing tables). Tours without a marker have none and are hidden when that filter is set.</li>
       <li><b>Height</b> = top of the tour, <b>ascent</b> = height gain, <b>time</b> = ascent time (h:mm), <b>season</b> = best period in the book.</li>
       <li>Variants such as 5a or 13b start from the same area and share the marker of the main tour.</li>
-      <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1&ndash;3 are south of the map's edge. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
+      <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1 and 2 (Snežnik) are south of the map's edge and were placed by hand; tour 3 is also south of the edge and its marker is only approximate. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
       <li>Tap a tour name in the table to show it on the map.</li>
     </ul>
   </details>
