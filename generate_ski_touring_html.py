@@ -1,9 +1,12 @@
-"""Ski touring page: the numbered tours from a Slovenian ski touring guidebook
-map, plotted on the same OpenStreetMap/folium map used by the rest of this repo.
+"""Ski touring page: the tours of a Slovenian ski touring guidebook on the same
+OpenStreetMap/Leaflet map used by the rest of this repo, with filters and a table.
 
-Input:  ski-touring-locations.json  (number, color, pixel position in the photo)
-Output: build_outputs_folder/ski_touring.html      (page, linked from skiing_index.html)
-        build_outputs_folder/ski_touring_map.html  (map shown in the page)
+Input:  ski-touring-tours.json      (tour table from the book: name, height, ascent, time, grade, period)
+        ski-touring-locations.json  (map markers: number, color, pixel position in the map photo)
+Output: build_outputs_folder/ski_touring.html (linked from skiing_index.html)
+
+Variants (5a, 13b...) share the marker of their main tour. Tours whose marker
+is not in the map photo are listed in the table but not shown on the map.
 
 The photo is a two-page spread, so each page is georeferenced on its own with
 a least-squares affine fit on towns and peaks that are visible on the map.
@@ -12,7 +15,6 @@ Positions are approximate (about 2-4 km).
 import json
 from datetime import datetime, timedelta
 
-import folium
 import numpy as np
 
 SPINE_X = 522  # book spine in the photo: left page x < SPINE_X
@@ -38,7 +40,6 @@ RIGHT_ANCHORS = {
 }
 
 COLORS = {'blue': '#1f78b4', 'red': '#c8323c', 'black': '#2b2b2b'}
-COLOR_LABELS = {'blue': 'Easy', 'red': 'Medium', 'black': 'Difficult'}
 
 
 def fit_affine(anchors):
@@ -57,129 +58,221 @@ def georeference(points):
     return points
 
 
-def number_icon(n, color, uncertain):
-    border = '2px dashed #ffd400' if uncertain else '2px solid white'
-    size = 26 if n < 100 else 30
-    html = (f'<div style="background:{COLORS[color]};color:white;border:{border};'
-            f'border-radius:50%;width:{size}px;height:{size}px;line-height:{size - 4}px;'
-            f'text-align:center;font:bold 12px Arial,sans-serif;'
-            f'box-shadow:0 1px 3px rgba(0,0,0,.5);">{n}</div>')
-    return folium.DivIcon(html=html, icon_size=(size, size), icon_anchor=(size // 2, size // 2))
-
-
-def build_map(points, html_filename):
-    m = folium.Map(location=[46.4, 13.95], tiles='OpenStreetMap', zoom_start=9)
-    groups = {c: folium.FeatureGroup(name=f'{c.capitalize()} ({COLOR_LABELS[c].lower()})').add_to(m) for c in COLORS}
-
-    for p in points:
-        note = p.get('note')
-        yr_link = f"https://www.yr.no/en/forecast/daily-table/{p['lat']:.4f},{p['lon']:.4f}"
-        popup = (f"<b>Tour {p['n']}</b> ({p['color']} &ndash; {COLOR_LABELS[p['color']].lower()})<br>{p['lat']:.4f}, {p['lon']:.4f}"
-                 f"<br><a href='{yr_link}' target='_blank'>Weather (yr.no)</a>"
-                 + (f"<br><i>{note}</i>" if note else ''))
-        folium.Marker(
-            location=[p['lat'], p['lon']],
-            icon=number_icon(p['n'], p['color'], bool(note)),
-            popup=folium.Popup(popup, max_width=250),
-            tooltip=f"#{p['n']}",
-        ).add_to(groups[p['color']])
-
-    counts = {c: sum(p['color'] == c for p in points) for c in COLORS}
-    legend = f"""
-    <div style="position:fixed;bottom:20px;left:10px;z-index:9999;background:white;
-                padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.4);
-                font:13px Arial,sans-serif;max-width:230px;">
-      <b>Ski tours</b><br>
-      <span style="color:{COLORS['blue']}">&#9679;</span> Easy ({counts['blue']})&nbsp;
-      <span style="color:{COLORS['red']}">&#9679;</span> Medium ({counts['red']})&nbsp;
-      <span style="color:{COLORS['black']}">&#9679;</span> Difficult ({counts['black']})<br>
-      <span style="font-size:11px;color:#555">Positions read from a photo: approx. &plusmn;2&ndash;4 km.
-      Dashed yellow border = number/position uncertain.</span>
-    </div>"""
-    m.get_root().html.add_child(folium.Element(legend))
-    folium.LayerControl(collapsed=True).add_to(m)
-    m.save(html_filename)
-
-
-def build_page(points, html_filename, map_filename):
-    rows = []
-    for p in sorted(points, key=lambda p: p['n']):
-        lat, lon = p['lat'], p['lon']
-        dot = f"<span style='color:{COLORS[p['color']]};font-size:1.2em'>&#9679;</span>"
-        links = (f"<a href='https://www.yr.no/en/forecast/daily-table/{lat:.4f},{lon:.4f}' target='_blank'>Yr</a> "
-                 f"<a href='https://www.google.com/maps/place/{lat:.4f},{lon:.4f}' target='_blank'>Maps</a>")
-        rows.append(f"<tr><td>{p['n']}</td><td data-v='{p['color']}'>{dot} {COLOR_LABELS[p['color']]}</td>"
-                    f"<td>{lat:.4f}, {lon:.4f}</td><td>{links}</td><td class='note'>{p.get('note', '')}</td></tr>")
-    updated = (datetime.now() + timedelta(hours=2)).strftime('%d/%m/%Y %H:%M')
-    html = f"""<!DOCTYPE html>
+PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ski touring in Slovenia - Ski Weather</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-*, *::before, *::after {{ box-sizing: border-box; }}
-html, body {{ width:100%; max-width:100%; overflow-x:hidden; }}
-body {{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-       margin:0; padding:14px 16px; background:#fafafa; color:#263238; }}
-.header-card {{ background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.15); padding:16px 20px; margin-bottom:14px; }}
-.header-card h1 {{ margin:0 0 8px; font-size:1.4rem; }}
-.header-card p {{ margin:0; color:#555; font-size:.9rem; line-height:1.6; }}
-.feature-btn {{ display:inline-block; margin-top:12px; padding:8px 14px; background:#37474f; color:#fff;
-               text-decoration:none; border-radius:6px; font-size:.85rem; }}
-.map-frame {{ width:100%; height:70vh; border:0; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.2); }}
-.table-wrapper {{ width:100%; max-height:75vh; overflow:auto; -webkit-overflow-scrolling:touch; margin:14px 0;
-                 border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.2); }}
-.myTable {{ background:#f7f7f7; border-collapse:collapse; font-size:13px; white-space:nowrap; width:100%; }}
-.myTable td, .myTable th {{ padding:6px 8px; border:1px solid #ddd; }}
-.myTable th {{ position:sticky; top:0; z-index:2; background:#37474f; color:#fff; border-color:#263238; cursor:pointer; user-select:none; }}
-.myTable td.note {{ white-space:normal; font-size:11px; color:#607d8b; }}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       margin:0; padding:14px 16px; background:#fafafa; color:#263238; }
+.header-card { background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.15); padding:16px 20px; margin-bottom:14px; }
+.header-card h1 { margin:0 0 8px; font-size:1.4rem; }
+.header-card p { margin:0; color:#555; font-size:.9rem; line-height:1.6; }
+.feature-btn { display:inline-block; margin-top:12px; padding:8px 14px; background:#37474f; color:#fff;
+               text-decoration:none; border-radius:6px; font-size:.85rem; border:0; cursor:pointer; }
+details { margin-top:12px; font-size:.85rem; color:#555; }
+details li { margin:3px 0; }
+.filters { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px 14px; margin-top:12px; font-size:.85rem; }
+.filters label { display:flex; flex-direction:column; gap:3px; color:#455a64; }
+.filters select, .filters input[type=search] { font-size:.9rem; padding:5px; border:1px solid #cfd8dc; border-radius:5px; background:#fff; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:.85rem; }
+.chips label { display:flex; align-items:center; gap:4px; }
+.chips input { width:17px; height:17px; }
+.count { margin-top:10px; font-size:.85rem; color:#37474f; font-weight:600; }
+#map { width:100%; height:60vh; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.pin { color:#fff; border:2px solid #fff; border-radius:50%; text-align:center; font:bold 12px Arial,sans-serif;
+       box-shadow:0 1px 3px rgba(0,0,0,.5); }
+.pin.unsure { border:2px dashed #ffd400; }
+.table-wrapper { width:100%; max-height:75vh; overflow:auto; -webkit-overflow-scrolling:touch; margin:14px 0;
+                 border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.myTable { background:#f7f7f7; border-collapse:collapse; font-size:13px; white-space:nowrap; width:100%; }
+.myTable td, .myTable th { padding:6px 8px; border:1px solid #ddd; }
+.myTable th { position:sticky; top:0; z-index:2; background:#37474f; color:#fff; border-color:#263238; cursor:pointer; user-select:none; }
+.myTable td:nth-child(2) { white-space:normal; min-width:150px; }
+.myTable tr.onmap td:nth-child(2) { cursor:pointer; color:#0d47a1; }
+.dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+.muted { color:#90a4ae; font-size:11px; }
+.leaflet-popup-content table { border-collapse:collapse; font-size:12px; }
+.leaflet-popup-content td { padding:2px 5px; border-bottom:1px solid #eee; }
 </style>
 </head>
 <body>
 <div class="header-card">
   <h1>Ski touring in Slovenia</h1>
-  <p>
-    {len(points)} tours from a ski touring guidebook map: Julian Alps, Karavanke and Kamnik-Savinja Alps.
-    <br>Colour = difficulty as in the book. Positions were read from a photo of the map, so they are approximate (about 2&ndash;4 km).
-    <br>Updated on {updated}
-  </p>
+  <p>__NTOURS__ tours from a ski touring guidebook: Slovenian pre-Alps, Kamnik-Savinja Alps, Karavanke, Julian Alps,
+     and neighbouring Austria/Italy. Updated on __UPDATED__</p>
+  <div class="filters">
+    <label>Search<input type="search" id="fSearch" placeholder="name or number" oninput="apply()"></label>
+    <label>Area<select id="fRegion" onchange="apply()"><option value="">All areas</option>__REGIONS__</select></label>
+    <label>Good in<select id="fMonth" onchange="apply()"><option value="">Any month</option>__MONTHS__</select></label>
+    <label>Max grade<select id="fGrade" onchange="apply()"><option value="">Any grade</option>__GRADES__</select></label>
+    <label>Max ascent<select id="fAscent" onchange="apply()"><option value="">Any</option>
+      <option>600</option><option>800</option><option>1000</option><option>1200</option><option>1500</option></select></label>
+    <label>Max time<select id="fTime" onchange="apply()"><option value="">Any</option>
+      <option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option><option value="5">5 h</option></select></label>
+  </div>
+  <div class="chips">
+    <label><input type="checkbox" class="fColor" value="blue" checked onchange="apply()"><span class="dot" style="background:#1f78b4"></span>Easy</label>
+    <label><input type="checkbox" class="fColor" value="red" checked onchange="apply()"><span class="dot" style="background:#c8323c"></span>Moderate</label>
+    <label><input type="checkbox" class="fColor" value="black" checked onchange="apply()"><span class="dot" style="background:#2b2b2b"></span>Demanding</label>
+    <label><input type="checkbox" id="fOnMap" onchange="apply()">Only tours on the map</label>
+  </div>
+  <div class="count" id="count"></div>
+  <details>
+    <summary>How to read this</summary>
+    <ul>
+      <li><b>Grade</b> (book's <i>ocena</i>), from easiest to hardest: L, N, P, T, Z, I, each with &minus;/+. The marker colour follows it: blue = L/N&minus;, red = N/N+, black = P&minus; and harder.</li>
+      <li><b>Height</b> = top of the tour, <b>ascent</b> = height gain, <b>time</b> = ascent time (h:mm), <b>season</b> = best period in the book.</li>
+      <li>Variants such as 5a or 13b start from the same area and share the marker of the main tour.</li>
+      <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1&ndash;3 are south of the map's edge. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
+      <li>Tap a tour name in the table to show it on the map.</li>
+    </ul>
+  </details>
   <a class="feature-btn" href="skiing_index.html">&larr; Ski weather</a>
   <a class="feature-btn" href="snow.html">❄️ How&#39;s the snow?</a>
+  <button class="feature-btn" onclick="resetFilters()">Reset filters</button>
 </div>
-<iframe class="map-frame" src="{map_filename}"></iframe>
+<div id="map"></div>
 <div class="table-wrapper">
 <table class="myTable" id="tourTable">
-<tr><th onclick="sortTable(0)">#</th><th onclick="sortTable(1)">Difficulty</th><th>Location</th><th>Links</th><th>Note</th></tr>
-{chr(10).join(rows)}
+<thead><tr><th data-k="num">#</th><th data-k="name">Tour</th><th data-k="region">Area</th><th data-k="altitude_m">Height</th>
+<th data-k="ascent_m">Ascent</th><th data-k="time_h">Time</th><th data-k="rank">Grade</th><th data-k="m0">Season</th><th>Links</th></tr></thead>
+<tbody></tbody>
 </table>
 </div>
 <script>
-function sortTable(col) {{
-  const t = document.getElementById('tourTable');
-  const rows = Array.from(t.rows).slice(1);
-  const order = {{blue: 0, red: 1, black: 2}};
-  const key = r => col === 0 ? +r.cells[0].textContent : order[r.cells[1].dataset.v] * 1000 + +r.cells[0].textContent;
-  const asc = t.dataset.sort !== col + 'a';
-  rows.sort((a, b) => asc ? key(a) - key(b) : key(b) - key(a));
-  rows.forEach(r => t.tBodies[0].appendChild(r));
-  t.dataset.sort = col + (asc ? 'a' : 'd');
-}}
+const TOURS = __TOURS__;
+const MARKERS = __MARKERS__;
+const COLORS = {blue:'#1f78b4', red:'#c8323c', black:'#2b2b2b'};
+const MONTHS = ['Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const map = L.map('map').setView([46.45, 13.95], 9);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const markerObjs = {};
+for (const m of MARKERS) {
+  const size = m.n < 100 ? 26 : 30;
+  const icon = L.divIcon({className: '', iconSize: [size, size], iconAnchor: [size/2, size/2],
+    html: `<div class="pin${m.note ? ' unsure' : ''}" style="background:${COLORS[m.color]};width:${size}px;height:${size}px;line-height:${size-4}px">${m.n}</div>`});
+  markerObjs[m.n] = L.marker([m.lat, m.lon], {icon}).bindTooltip('#' + m.n);
+}
+TOURS.forEach(t => { t.onmap = t.marker in markerObjs; t.num = parseFloat(t.id) + (/[a-z]$/.test(t.id) ? (t.id.charCodeAt(t.id.length-1) - 96) / 10 : 0);
+                     t.m0 = MONTHS.indexOf(t.months[0]); });
+
+function popupFor(n, tours) {
+  const m = MARKERS.find(x => x.n === n);
+  const rows = tours.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.name)}</td><td>${t.altitude_m} m</td><td>+${t.ascent_m} m</td><td>${t.time} h</td><td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td></tr>`).join('');
+  const yr = `https://www.yr.no/en/forecast/daily-table/${m.lat.toFixed(4)},${m.lon.toFixed(4)}`;
+  return `<table>${rows}</table><a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
+}
+
+let sortKey = 'num', sortAsc = true;
+function filtered() {
+  const q = document.getElementById('fSearch').value.trim().toLowerCase();
+  const region = document.getElementById('fRegion').value;
+  const month = document.getElementById('fMonth').value;
+  const grade = document.getElementById('fGrade').value;
+  const asc = +document.getElementById('fAscent').value || Infinity;
+  const time = +document.getElementById('fTime').value || Infinity;
+  const colors = [...document.querySelectorAll('.fColor:checked')].map(c => c.value);
+  const onMap = document.getElementById('fOnMap').checked;
+  return TOURS.filter(t => (!q || t.name.toLowerCase().includes(q) || t.id.toLowerCase() === q)
+    && (!region || t.region === region) && (!month || t.months.includes(month))
+    && (!grade || t.rank <= +grade) && t.ascent_m <= asc && t.time_h <= time
+    && colors.includes(t.color) && (!onMap || t.onmap));
+}
+
+function apply() {
+  const list = filtered();
+  list.sort((a, b) => { const x = a[sortKey], y = b[sortKey];
+    const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return (sortAsc ? c : -c) || a.num - b.num; });
+  document.querySelector('#tourTable tbody').innerHTML = list.map(t => {
+    const loc = t.onmap ? MARKERS.find(m => m.n === t.marker) : null;
+    const links = loc ? `<a href="https://www.yr.no/en/forecast/daily-table/${loc.lat.toFixed(4)},${loc.lon.toFixed(4)}" target="_blank">Yr</a> ` : '';
+    return `<tr class="${t.onmap ? 'onmap' : ''}" data-m="${t.marker}"><td>${esc(t.id)}</td>`
+      + `<td><span class="dot" style="background:${COLORS[t.color]}"></span>${esc(t.name)}${t.onmap ? '' : ' <span class="muted">(not on map)</span>'}</td>`
+      + `<td>${esc(t.region.replace(/^\d+ /, ''))}</td><td>${t.altitude_m} m</td><td>${t.ascent_m} m</td><td>${t.time} h</td>`
+      + `<td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td>`
+      + `<td>${links}<a href="https://www.google.com/maps/search/${encodeURIComponent(t.name.split(' (')[0] + ' ' + (t.marker >= 110 ? 'Austria' : ''))}" target="_blank">Search</a></td></tr>`;
+  }).join('');
+  layer.clearLayers();
+  const byMarker = {};
+  list.forEach(t => { if (t.onmap) (byMarker[t.marker] = byMarker[t.marker] || []).push(t); });
+  for (const n in byMarker) markerObjs[n].bindPopup(popupFor(+n, byMarker[n].sort((a, b) => a.num - b.num)), {maxWidth: 420}).addTo(layer);
+  const shownMarkers = Object.keys(byMarker).length;
+  document.getElementById('count').textContent = `${list.length} of ${TOURS.length} tours · ${shownMarkers} on the map`;
+}
+
+document.querySelectorAll('#tourTable th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k; sortAsc = sortKey === k ? !sortAsc : true; sortKey = k; apply(); });
+document.querySelector('#tourTable tbody').onclick = e => {
+  const tr = e.target.closest('tr.onmap'); if (!tr || e.target.closest('a')) return;
+  const mk = markerObjs[tr.dataset.m];
+  document.getElementById('map').scrollIntoView({behavior: 'smooth'});
+  map.setView(mk.getLatLng(), 12); mk.openPopup();
+};
+function resetFilters() {
+  document.querySelectorAll('.filters select').forEach(s => s.value = '');
+  document.getElementById('fSearch').value = '';
+  document.querySelectorAll('.fColor').forEach(c => c.checked = true);
+  document.getElementById('fOnMap').checked = false; apply();
+}
+apply();
 </script>
 </body>
 </html>
 """
+
+GRADE_LETTERS = 'LNPTZI'
+
+
+def grade_rank(g):
+    return GRADE_LETTERS.index(g[0]) * 3 + {'-': 0, '': 1, '+': 2}[g[1:]]
+
+
+def grade_color(g):
+    if g in ('L', 'N-'):
+        return 'blue'
+    return 'red' if g[0] == 'N' else 'black'
+
+
+def build_page(tours, markers, html_filename):
+    marker_color = {m['n']: m['color'] for m in markers}
+    for t in tours:
+        t['rank'] = grade_rank(t['grade'])
+        # map colour for tours on the map (it is the main tour's), grade colour otherwise
+        main = str(t['marker']) == t['id']
+        t['color'] = marker_color[t['marker']] if main and t['marker'] in marker_color else grade_color(t['grade'])
+    regions = list(dict.fromkeys(t['region'] for t in tours))
+    grades = sorted({t['grade'] for t in tours}, key=grade_rank)
+    months = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+    html = (PAGE
+            .replace('__NTOURS__', str(len(tours)))
+            .replace('__UPDATED__', (datetime.now() + timedelta(hours=2)).strftime('%d/%m/%Y %H:%M'))
+            .replace('__REGIONS__', ''.join(f'<option value="{r}">{r.split(" ", 1)[1]}</option>' for r in regions))
+            .replace('__MONTHS__', ''.join(f'<option>{m}</option>' for m in months))
+            .replace('__GRADES__', ''.join(f'<option value="{grade_rank(g)}">{g}</option>' for g in grades))
+            .replace('__TOURS__', json.dumps(tours, ensure_ascii=False))
+            .replace('__MARKERS__', json.dumps(markers, ensure_ascii=False)))
     with open(html_filename, 'w', encoding='utf-8') as f:
         f.write(html)
 
 
 def run():
-    with open('ski-touring-locations.json') as f:
-        data = json.load(f)
-    points = georeference(data['points'])
-    build_map(points, 'build_outputs_folder/ski_touring_map.html')
-    build_page(points, 'build_outputs_folder/ski_touring.html', 'ski_touring_map.html')
-    print(f'[ski touring] {len(points)} tours written to build_outputs_folder/ski_touring.html')
+    with open('ski-touring-locations.json', encoding='utf-8') as f:
+        markers = georeference(json.load(f)['points'])
+    with open('ski-touring-tours.json', encoding='utf-8') as f:
+        tours = json.load(f)['tours']
+    build_page(tours, markers, 'build_outputs_folder/ski_touring.html')
+    print(f'[ski touring] {len(tours)} tours, {len(markers)} markers written to build_outputs_folder/ski_touring.html')
 
 
 if __name__ == '__main__':

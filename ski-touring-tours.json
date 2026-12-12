@@ -1,0 +1,3590 @@
+{
+ "_note": "Tour list ('Preglednica tur') from a ski touring guidebook. altitude_m = summit/target height, ascent_m = height gain, time = ascent time (h:mm), grade = book's ocena (L < N < P < T < Z < I, with -/+), months = best period. 'marker' = number on the guidebook map (variants like 5a share the main tour's marker).",
+ "tours": [
+  {
+   "id": "1",
+   "marker": 1,
+   "name": "Snežnik s Sviščakov",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1796,
+   "ascent_m": 550,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "L",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "2",
+   "marker": 2,
+   "name": "Snežnik s severa",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1796,
+   "ascent_m": 1000,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "3",
+   "marker": 3,
+   "name": "Javornik nad Črnim vrhom",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1241,
+   "ascent_m": 490,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "4",
+   "marker": 4,
+   "name": "Blegoš",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1562,
+   "ascent_m": 660,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "5",
+   "marker": 5,
+   "name": "Ratitovec",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1667,
+   "ascent_m": 650,
+   "time": "1:20",
+   "time_h": 1.33,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "5a",
+   "marker": 5,
+   "name": "Mimo planine Klom",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1667,
+   "ascent_m": 650,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "6",
+   "marker": 6,
+   "name": "Porezen",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1630,
+   "ascent_m": 700,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "7",
+   "marker": 7,
+   "name": "Hoč",
+   "region": "01 Predalpsko hribovje",
+   "altitude_m": 1514,
+   "ascent_m": 530,
+   "time": "1:20",
+   "time_h": 1.33,
+   "grade": "N",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "8",
+   "marker": 8,
+   "name": "Lepenatka",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 1425,
+   "ascent_m": 750,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "N-",
+   "period": "Jan–Feb",
+   "months": [
+    "Jan",
+    "Feb"
+   ]
+  },
+  {
+   "id": "9",
+   "marker": 9,
+   "name": "Kranjska reber",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 1435,
+   "ascent_m": 530,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "L",
+   "period": "Jan–Feb",
+   "months": [
+    "Jan",
+    "Feb"
+   ]
+  },
+  {
+   "id": "10",
+   "marker": 10,
+   "name": "Planjava",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2392,
+   "ascent_m": 1950,
+   "time": "6:00",
+   "time_h": 6.0,
+   "grade": "P-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "10a",
+   "marker": 10,
+   "name": "Ojstrica",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2350,
+   "ascent_m": 1800,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "T",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "11",
+   "marker": 11,
+   "name": "Veliki vrh in Dleskovec",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2110,
+   "ascent_m": 1030,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N+",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "12",
+   "marker": 12,
+   "name": "Raduha",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2062,
+   "ascent_m": 1010,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "13",
+   "marker": 13,
+   "name": "Savinjsko sedlo",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2001,
+   "ascent_m": 990,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "P-",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "13a",
+   "marker": 13,
+   "name": "Koroška Rinka skozi Turski žleb",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2433,
+   "ascent_m": 1420,
+   "time": "4:15",
+   "time_h": 4.25,
+   "grade": "P+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "14",
+   "marker": 14,
+   "name": "Kamniško sedlo",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 1900,
+   "ascent_m": 900,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "14a",
+   "marker": 14,
+   "name": "Brana",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2253,
+   "ascent_m": 1280,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "T+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "15",
+   "marker": 15,
+   "name": "Koroška Rinka",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2433,
+   "ascent_m": 1560,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "16",
+   "marker": 16,
+   "name": "Grintovec",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2558,
+   "ascent_m": 1680,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "P",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "16a",
+   "marker": 16,
+   "name": "Grapa čez Jame",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2558,
+   "ascent_m": 1680,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "T+",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "17",
+   "marker": 17,
+   "name": "Kalški Greben",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2224,
+   "ascent_m": 1530,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "17a",
+   "marker": 17,
+   "name": "Markirana pot na Dolgo njivo",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2224,
+   "ascent_m": 750,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "P-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "17b",
+   "marker": 17,
+   "name": "SZ grapa Zvoha",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2224,
+   "ascent_m": 750,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "P+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "18",
+   "marker": 18,
+   "name": "Ledinski vrh z zahoda",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2108,
+   "ascent_m": 1110,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "P+",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "19",
+   "marker": 19,
+   "name": "Ledinski vrh s severa",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2108,
+   "ascent_m": 1130,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "P-",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "20",
+   "marker": 20,
+   "name": "Goli vrh",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 1787,
+   "ascent_m": 830,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "21",
+   "marker": 21,
+   "name": "Storžič",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 2132,
+   "ascent_m": 1300,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "T+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "22",
+   "marker": 22,
+   "name": "Dobrča",
+   "region": "02 Kamniško-Savinjske Alpe",
+   "altitude_m": 1634,
+   "ascent_m": 930,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "23",
+   "marker": 23,
+   "name": "Peca",
+   "region": "03 Karavanke",
+   "altitude_m": 2113,
+   "ascent_m": 910,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "24",
+   "marker": 24,
+   "name": "Olševa",
+   "region": "03 Karavanke",
+   "altitude_m": 1929,
+   "ascent_m": 950,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "24a",
+   "marker": 24,
+   "name": "Sedlo nad Mrzlim dolom",
+   "region": "03 Karavanke",
+   "altitude_m": 1800,
+   "ascent_m": 820,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "25",
+   "marker": 25,
+   "name": "Obir",
+   "region": "03 Karavanke",
+   "altitude_m": 2139,
+   "ascent_m": 1350,
+   "time": "4:15",
+   "time_h": 4.25,
+   "grade": "N+",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "25a",
+   "marker": 25,
+   "name": "Jagovčev plaz",
+   "region": "03 Karavanke",
+   "altitude_m": 2139,
+   "ascent_m": 1350,
+   "time": "4:15",
+   "time_h": 4.25,
+   "grade": "T-",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "26",
+   "marker": 26,
+   "name": "Ženiklovec",
+   "region": "03 Karavanke",
+   "altitude_m": 1715,
+   "ascent_m": 880,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "27",
+   "marker": 27,
+   "name": "Tolsta Košuta",
+   "region": "03 Karavanke",
+   "altitude_m": 2057,
+   "ascent_m": 980,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "P-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "27a",
+   "marker": 27,
+   "name": "Plešivec",
+   "region": "03 Karavanke",
+   "altitude_m": 1801,
+   "ascent_m": 720,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "28",
+   "marker": 28,
+   "name": "Tegoška gora (Pungrat)",
+   "region": "03 Karavanke",
+   "altitude_m": 2025,
+   "ascent_m": 810,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N+",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "28a",
+   "marker": 28,
+   "name": "Visoki vrh",
+   "region": "03 Karavanke",
+   "altitude_m": 2044,
+   "ascent_m": 830,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "P+",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "29",
+   "marker": 29,
+   "name": "Veliki vrh v Košuti",
+   "region": "03 Karavanke",
+   "altitude_m": 2086,
+   "ascent_m": 1010,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "31",
+   "marker": 31,
+   "name": "Triangel",
+   "region": "03 Karavanke",
+   "altitude_m": 1704,
+   "ascent_m": 650,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "N-",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "32",
+   "marker": 32,
+   "name": "Begunjščica",
+   "region": "03 Karavanke",
+   "altitude_m": 2060,
+   "ascent_m": 1000,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "P-",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "32a",
+   "marker": 32,
+   "name": "Smokuški plaz",
+   "region": "03 Karavanke",
+   "altitude_m": 2060,
+   "ascent_m": 1150,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "P",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "32b",
+   "marker": 32,
+   "name": "Osrednja grapa",
+   "region": "03 Karavanke",
+   "altitude_m": 2060,
+   "ascent_m": 1000,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "T-",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "33",
+   "marker": 33,
+   "name": "Vrtača",
+   "region": "03 Karavanke",
+   "altitude_m": 2180,
+   "ascent_m": 1220,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "P+",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "33a",
+   "marker": 33,
+   "name": "Suho ruševje",
+   "region": "03 Karavanke",
+   "altitude_m": 1912,
+   "ascent_m": 860,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "33b",
+   "marker": 33,
+   "name": "Palec, vzhodna grapa",
+   "region": "03 Karavanke",
+   "altitude_m": 2026,
+   "ascent_m": 970,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "T+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "34",
+   "marker": 34,
+   "name": "Žleb",
+   "region": "03 Karavanke",
+   "altitude_m": 1912,
+   "ascent_m": 860,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "P+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "35",
+   "marker": 35,
+   "name": "Stol iz Podna",
+   "region": "03 Karavanke",
+   "altitude_m": 2236,
+   "ascent_m": 1200,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "35a",
+   "marker": 35,
+   "name": "Kosmatica",
+   "region": "03 Karavanke",
+   "altitude_m": 1659,
+   "ascent_m": 610,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "36",
+   "marker": 36,
+   "name": "Stol iz Završnice",
+   "region": "03 Karavanke",
+   "altitude_m": 2236,
+   "ascent_m": 1170,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "36a",
+   "marker": 36,
+   "name": "Orličje",
+   "region": "03 Karavanke",
+   "altitude_m": 2236,
+   "ascent_m": 1170,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "P",
+   "period": "Feb–Mar",
+   "months": [
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "37",
+   "marker": 37,
+   "name": "Kozjak",
+   "region": "03 Karavanke",
+   "altitude_m": 2024,
+   "ascent_m": 1060,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "38",
+   "marker": 38,
+   "name": "Vajnež",
+   "region": "03 Karavanke",
+   "altitude_m": 2104,
+   "ascent_m": 1140,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "38a",
+   "marker": 38,
+   "name": "Široka riža",
+   "region": "03 Karavanke",
+   "altitude_m": 2236,
+   "ascent_m": 1280,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "P",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "38b",
+   "marker": 38,
+   "name": "Janežev žleb",
+   "region": "03 Karavanke",
+   "altitude_m": 2236,
+   "ascent_m": 1280,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "P+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "39",
+   "marker": 39,
+   "name": "Struška",
+   "region": "03 Karavanke",
+   "altitude_m": 1944,
+   "ascent_m": 720,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "39a",
+   "marker": 39,
+   "name": "Korenščica",
+   "region": "03 Karavanke",
+   "altitude_m": 1764,
+   "ascent_m": 540,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "40",
+   "marker": 40,
+   "name": "Ptičji vrh",
+   "region": "03 Karavanke",
+   "altitude_m": 1550,
+   "ascent_m": 560,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "L",
+   "period": "Dec–Feb",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb"
+   ]
+  },
+  {
+   "id": "41",
+   "marker": 41,
+   "name": "Klek",
+   "region": "03 Karavanke",
+   "altitude_m": 1753,
+   "ascent_m": 850,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "42",
+   "marker": 42,
+   "name": "Hruški vrh",
+   "region": "03 Karavanke",
+   "altitude_m": 1776,
+   "ascent_m": 740,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "43",
+   "marker": 43,
+   "name": "Dovška Baba",
+   "region": "03 Karavanke",
+   "altitude_m": 1891,
+   "ascent_m": 810,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "44",
+   "marker": 44,
+   "name": "Murnovec in Kresišče",
+   "region": "03 Karavanke",
+   "altitude_m": 1864,
+   "ascent_m": 1150,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "45",
+   "marker": 45,
+   "name": "Trupejevo poldne",
+   "region": "03 Karavanke",
+   "altitude_m": 1931,
+   "ascent_m": 980,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "46",
+   "marker": 46,
+   "name": "Vošca",
+   "region": "03 Karavanke",
+   "altitude_m": 1737,
+   "ascent_m": 710,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "47",
+   "marker": 47,
+   "name": "Debela peč, Brda",
+   "region": "04 Pokljuka",
+   "altitude_m": 2014,
+   "ascent_m": 700,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "48",
+   "marker": 48,
+   "name": "Mrežce",
+   "region": "04 Pokljuka",
+   "altitude_m": 1965,
+   "ascent_m": 620,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "49",
+   "marker": 49,
+   "name": "Debeli vrh",
+   "region": "04 Pokljuka",
+   "altitude_m": 1959,
+   "ascent_m": 630,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "50",
+   "marker": 50,
+   "name": "Viševnik",
+   "region": "04 Pokljuka",
+   "altitude_m": 2050,
+   "ascent_m": 700,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "50a",
+   "marker": 50,
+   "name": "Spust na sever",
+   "region": "04 Pokljuka",
+   "altitude_m": 2050,
+   "ascent_m": 700,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N+",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "51",
+   "marker": 51,
+   "name": "Veliki Draški vrh",
+   "region": "04 Pokljuka",
+   "altitude_m": 2243,
+   "ascent_m": 920,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "N+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "52",
+   "marker": 52,
+   "name": "Šavnik",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 1576,
+   "ascent_m": 840,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "52a",
+   "marker": 52,
+   "name": "Kobla",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 1462,
+   "ascent_m": 730,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "53",
+   "marker": 53,
+   "name": "Matajurski vrh",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 1936,
+   "ascent_m": 1180,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "54",
+   "marker": 54,
+   "name": "Rodica",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 1964,
+   "ascent_m": 550,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "N+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "55",
+   "marker": 55,
+   "name": "Mahavšček",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2005,
+   "ascent_m": 1380,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "N+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "56",
+   "marker": 56,
+   "name": "Krn mimo jezera",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2244,
+   "ascent_m": 2070,
+   "time": "7:30",
+   "time_h": 7.5,
+   "grade": "N+",
+   "period": "Feb–May",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "57",
+   "marker": 57,
+   "name": "Lanževica",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2003,
+   "ascent_m": 1380,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "58",
+   "marker": 58,
+   "name": "Čelo",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2228,
+   "ascent_m": 1700,
+   "time": "6:30",
+   "time_h": 6.5,
+   "grade": "N-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "59",
+   "marker": 59,
+   "name": "Za Kopico",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2327,
+   "ascent_m": 1180,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "60",
+   "marker": 60,
+   "name": "Kanjavec s planine Blato",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2568,
+   "ascent_m": 1450,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "61",
+   "marker": 61,
+   "name": "Triglavska magistrala",
+   "region": "05 Baška grapa in Bohinj",
+   "altitude_m": 2568,
+   "ascent_m": 3000,
+   "time": "15:00",
+   "time_h": 15.0,
+   "grade": "N+",
+   "period": "Feb–May",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "62",
+   "marker": 62,
+   "name": "Kanjavec iz Krme",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2568,
+   "ascent_m": 1920,
+   "time": "6:00",
+   "time_h": 6.0,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "63",
+   "marker": 63,
+   "name": "Zaplanja",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2556,
+   "ascent_m": 1720,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "64",
+   "marker": 64,
+   "name": "Triglav",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2864,
+   "ascent_m": 2000,
+   "time": "6:00",
+   "time_h": 6.0,
+   "grade": "I",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "64a",
+   "marker": 64,
+   "name": "Kredarica",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2515,
+   "ascent_m": 1570,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "64b",
+   "marker": 64,
+   "name": "Kurica",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2515,
+   "ascent_m": 1570,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "N+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "65",
+   "marker": 65,
+   "name": "Rjavina",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2532,
+   "ascent_m": 1600,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "T",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "66",
+   "marker": 66,
+   "name": "Kot",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2332,
+   "ascent_m": 1380,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N+",
+   "period": "Apr–Jun",
+   "months": [
+    "Apr",
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "67",
+   "marker": 67,
+   "name": "Za Cmirom",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2342,
+   "ascent_m": 1400,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N+",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "67a",
+   "marker": 67,
+   "name": "Cmir",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2393,
+   "ascent_m": 1450,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "T",
+   "period": "Apr",
+   "months": [
+    "Apr"
+   ]
+  },
+  {
+   "id": "67b",
+   "marker": 67,
+   "name": "Begunjski vrh",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2461,
+   "ascent_m": 1520,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "68",
+   "marker": 68,
+   "name": "Pod Bovški Gamsovec",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2110,
+   "ascent_m": 1120,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P-",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "68a",
+   "marker": 68,
+   "name": "Bovški Gamsovec",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2391,
+   "ascent_m": 1400,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "Z",
+   "period": "Apr",
+   "months": [
+    "Apr"
+   ]
+  },
+  {
+   "id": "68b",
+   "marker": 68,
+   "name": "Pihavec",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2419,
+   "ascent_m": 1430,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "Z-",
+   "period": "Apr",
+   "months": [
+    "Apr"
+   ]
+  },
+  {
+   "id": "69",
+   "marker": 69,
+   "name": "Stenar",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2501,
+   "ascent_m": 1510,
+   "time": "4:45",
+   "time_h": 4.75,
+   "grade": "P+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "69a",
+   "marker": 69,
+   "name": "Stenarjeva planja",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2501,
+   "ascent_m": 1510,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "T",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "70",
+   "marker": 70,
+   "name": "Križ",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2410,
+   "ascent_m": 1400,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N",
+   "period": "Apr–Jun",
+   "months": [
+    "Apr",
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "70a",
+   "marker": 70,
+   "name": "Stenar čez Stenarska vratca",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2501,
+   "ascent_m": 1510,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P+",
+   "period": "Apr–Jun",
+   "months": [
+    "Apr",
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "71",
+   "marker": 71,
+   "name": "Kukova špica",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2427,
+   "ascent_m": 1680,
+   "time": "5:15",
+   "time_h": 5.25,
+   "grade": "T",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "71a",
+   "marker": 71,
+   "name": "Čez Gulce",
+   "region": "06 Krma, Kot, Vrata",
+   "altitude_m": 2257,
+   "ascent_m": 1510,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "72",
+   "marker": 72,
+   "name": "Dovški Križ",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2542,
+   "ascent_m": 1790,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "T+",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "72a",
+   "marker": 72,
+   "name": "Škrbina med Poncama",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2432,
+   "ascent_m": 1680,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "P+",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "73",
+   "marker": 73,
+   "name": "Velika Dnina",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2450,
+   "ascent_m": 1450,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "P",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "73a",
+   "marker": 73,
+   "name": "Škrbina med Poncama",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2432,
+   "ascent_m": 1430,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "T-",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "74",
+   "marker": 74,
+   "name": "Pod Kriško steno",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 1940,
+   "ascent_m": 980,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N-",
+   "period": "Jan–May",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "75",
+   "marker": 75,
+   "name": "Prisojnik",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2547,
+   "ascent_m": 980,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "T+",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "76",
+   "marker": 76,
+   "name": "Nad Šitom glava",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2087,
+   "ascent_m": 480,
+   "time": "1:15",
+   "time_h": 1.25,
+   "grade": "N",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "76a",
+   "marker": 76,
+   "name": "Pozabljena smer",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2332,
+   "ascent_m": 720,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "Z-",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "77",
+   "marker": 77,
+   "name": "Mala Mojstrovka",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2332,
+   "ascent_m": 720,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "77a",
+   "marker": 77,
+   "name": "Vršič - Koča na Gozdu",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 1725,
+   "ascent_m": 120,
+   "time": "0:20",
+   "time_h": 0.33,
+   "grade": "N",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "78",
+   "marker": 78,
+   "name": "Velika Mojstrovka",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2366,
+   "ascent_m": 930,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "78a",
+   "marker": 78,
+   "name": "Vzhodne vesine",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2366,
+   "ascent_m": 930,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "T",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "78b",
+   "marker": 78,
+   "name": "Travnik",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2379,
+   "ascent_m": 1280,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "P-",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "79",
+   "marker": 79,
+   "name": "Jalovčev ozebnik",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2392,
+   "ascent_m": 1440,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "80",
+   "marker": 80,
+   "name": "Kotovo sedlo",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2350,
+   "ascent_m": 1400,
+   "time": "4:15",
+   "time_h": 4.25,
+   "grade": "N",
+   "period": "Mar–Jun",
+   "months": [
+    "Mar",
+    "Apr",
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "81",
+   "marker": 81,
+   "name": "Plazje",
+   "region": "07 Od Martuljka do Mangartskih jezer",
+   "altitude_m": 2055,
+   "ascent_m": 1100,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "P",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "82",
+   "marker": 82,
+   "name": "Vrh nad Peski",
+   "region": "08 Posočje",
+   "altitude_m": 2176,
+   "ascent_m": 1200,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N+",
+   "period": "Feb–Mar",
+   "months": [
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "83",
+   "marker": 83,
+   "name": "Krn z juga",
+   "region": "08 Posočje",
+   "altitude_m": 2244,
+   "ascent_m": 1260,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "84",
+   "marker": 84,
+   "name": "Krasji vrh",
+   "region": "08 Posočje",
+   "altitude_m": 1773,
+   "ascent_m": 1020,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "85",
+   "marker": 85,
+   "name": "Plaski Vršac",
+   "region": "08 Posočje",
+   "altitude_m": 1868,
+   "ascent_m": 880,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "85a",
+   "marker": 85,
+   "name": "Čisti vrh",
+   "region": "08 Posočje",
+   "altitude_m": 1875,
+   "ascent_m": 890,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "86",
+   "marker": 86,
+   "name": "Kanjavec iz Zadnjice",
+   "region": "08 Posočje",
+   "altitude_m": 2569,
+   "ascent_m": 1720,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "P",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "86a",
+   "marker": 86,
+   "name": "Zadnjiški Ozebnik",
+   "region": "08 Posočje",
+   "altitude_m": 2084,
+   "ascent_m": 1090,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "86b",
+   "marker": 86,
+   "name": "Zahodna stena Poprovca",
+   "region": "08 Posočje",
+   "altitude_m": 2569,
+   "ascent_m": 1720,
+   "time": "6:00",
+   "time_h": 6.0,
+   "grade": "Z-",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "87",
+   "marker": 87,
+   "name": "Mlinarica",
+   "region": "08 Posočje",
+   "altitude_m": 2348,
+   "ascent_m": 1260,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "P-",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "88",
+   "marker": 88,
+   "name": "Mangart",
+   "region": "08 Posočje",
+   "altitude_m": 2679,
+   "ascent_m": 870,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "Z",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "89",
+   "marker": 89,
+   "name": "Stože",
+   "region": "08 Posočje",
+   "altitude_m": 1765,
+   "ascent_m": 670,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "89a",
+   "marker": 89,
+   "name": "Mangartsko sedlo",
+   "region": "08 Posočje",
+   "altitude_m": 2166,
+   "ascent_m": 1080,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "N",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "90",
+   "marker": 90,
+   "name": "Kobariški Stol",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 1673,
+   "ascent_m": 970,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "91",
+   "marker": 91,
+   "name": "Vrh Laške planje",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2448,
+   "ascent_m": 1370,
+   "time": "4:15",
+   "time_h": 4.25,
+   "grade": "P+",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "91a",
+   "marker": 91,
+   "name": "Velika Baba",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2160,
+   "ascent_m": 1100,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "P+",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "92",
+   "marker": 92,
+   "name": "Kaninski smuk",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2437,
+   "ascent_m": 350,
+   "time": "1:15",
+   "time_h": 1.25,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "93",
+   "marker": 93,
+   "name": "Pod Vršiči",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2335,
+   "ascent_m": 490,
+   "time": "1:15",
+   "time_h": 1.25,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "93a",
+   "marker": 93,
+   "name": "Okoli Bele peči",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2340,
+   "ascent_m": 480,
+   "time": "1:15",
+   "time_h": 1.25,
+   "grade": "N+",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "94",
+   "marker": 94,
+   "name": "Prestreljenikovo okno",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2392,
+   "ascent_m": 550,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "T",
+   "period": "Feb–May",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "95",
+   "marker": 95,
+   "name": "Možnica",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2256,
+   "ascent_m": 450,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "P-",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "96",
+   "marker": 96,
+   "name": "Vrh Strmali",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2201,
+   "ascent_m": 1030,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "96a",
+   "marker": 96,
+   "name": "Curtissons",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2240,
+   "ascent_m": 1070,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N+",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "97",
+   "marker": 97,
+   "name": "Škrbina nad Cijanerico",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2242,
+   "ascent_m": 1070,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N+",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "97a",
+   "marker": 97,
+   "name": "Špik nad Plazom",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2606,
+   "ascent_m": 1440,
+   "time": "4:45",
+   "time_h": 4.75,
+   "grade": "Z",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "97b",
+   "marker": 97,
+   "name": "Škrbina nad Tratico",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2302,
+   "ascent_m": 1130,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "T",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "98",
+   "marker": 98,
+   "name": "Špik nad Nosom",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2531,
+   "ascent_m": 1360,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "T-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "98a",
+   "marker": 98,
+   "name": "Špik nad Nosom, Z rama",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2465,
+   "ascent_m": 1300,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "T",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "99",
+   "marker": 99,
+   "name": "Škrbina v Krajni dol",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2352,
+   "ascent_m": 1160,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "99a",
+   "marker": 99,
+   "name": "Špik nad Špranjo",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2554,
+   "ascent_m": 1390,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "T+",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "100",
+   "marker": 100,
+   "name": "Škrbina Prednje Špranje",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2138,
+   "ascent_m": 1120,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "101",
+   "marker": 101,
+   "name": "Krniška škrbina",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2180,
+   "ascent_m": 1190,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N+",
+   "period": "Feb–Mar",
+   "months": [
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "102",
+   "marker": 102,
+   "name": "Mrzla voda",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2100,
+   "ascent_m": 1280,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "103",
+   "marker": 103,
+   "name": "Kamniti lovec",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2071,
+   "ascent_m": 430,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "N",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "104",
+   "marker": 104,
+   "name": "Nabojsova škrbina",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 1970,
+   "ascent_m": 1100,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "105",
+   "marker": 105,
+   "name": "Krniška glavica",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 1889,
+   "ascent_m": 890,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "105a",
+   "marker": 105,
+   "name": "Forca del Montasio",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 1880,
+   "ascent_m": 880,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "N+",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "106",
+   "marker": 106,
+   "name": "Škrbina Zadnje Špranje",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2271,
+   "ascent_m": 1270,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "T-",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "106a",
+   "marker": 106,
+   "name": "Škrbina Prednje Špranje",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2138,
+   "ascent_m": 1140,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P",
+   "period": "Apr–May",
+   "months": [
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "107",
+   "marker": 107,
+   "name": "Žleb Hude police",
+   "region": "09 Zahodne Julijske Alpe",
+   "altitude_m": 2430,
+   "ascent_m": 1430,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "T",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "108",
+   "marker": 108,
+   "name": "Lepi vršič",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 1911,
+   "ascent_m": 780,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "108a",
+   "marker": 108,
+   "name": "Kok",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 1941,
+   "ascent_m": 810,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "108b",
+   "marker": 108,
+   "name": "Konjščica",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 1931,
+   "ascent_m": 800,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "109",
+   "marker": 109,
+   "name": "Dobrač",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 2166,
+   "ascent_m": 1250,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "110",
+   "marker": 110,
+   "name": "Polinik",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 2332,
+   "ascent_m": 1120,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "P",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "111",
+   "marker": 111,
+   "name": "Rauchkofel",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 2460,
+   "ascent_m": 1240,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "112",
+   "marker": 112,
+   "name": "Monte Coglians",
+   "region": "10 Karnijske in Ziljske Alpe",
+   "altitude_m": 2780,
+   "ascent_m": 1420,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "P",
+   "period": "Mar–Apr",
+   "months": [
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "113",
+   "marker": 113,
+   "name": "Zirbitzkogel",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2396,
+   "ascent_m": 780,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "114",
+   "marker": 114,
+   "name": "Ladinger Spitz",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2079,
+   "ascent_m": 750,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "115",
+   "marker": 115,
+   "name": "Großer Speikkofel",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2270,
+   "ascent_m": 790,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "L",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "116",
+   "marker": 116,
+   "name": "Königsstuhl",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2336,
+   "ascent_m": 620,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N-",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "116a",
+   "marker": 116,
+   "name": "Schilchernock",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2270,
+   "ascent_m": 530,
+   "time": "1:30",
+   "time_h": 1.5,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "117",
+   "marker": 117,
+   "name": "Peitlernock",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2244,
+   "ascent_m": 770,
+   "time": "2:45",
+   "time_h": 2.75,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "118",
+   "marker": 118,
+   "name": "Rosennock",
+   "region": "11 Labotniške in Krške Alpe",
+   "altitude_m": 2440,
+   "ascent_m": 1160,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "119",
+   "marker": 119,
+   "name": "Greim",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2474,
+   "ascent_m": 830,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "L",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "120",
+   "marker": 120,
+   "name": "Feldeck",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2480,
+   "ascent_m": 1130,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "121",
+   "marker": 121,
+   "name": "Preber",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2740,
+   "ascent_m": 1210,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "122",
+   "marker": 122,
+   "name": "Zechnerkarspitze",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2452,
+   "ascent_m": 1100,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "123",
+   "marker": 123,
+   "name": "Große Kesselspitze",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2361,
+   "ascent_m": 950,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "123a",
+   "marker": 123,
+   "name": "Sichelwand",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2010,
+   "ascent_m": 600,
+   "time": "1:45",
+   "time_h": 1.75,
+   "grade": "N-",
+   "period": "Jan–Mar",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "124",
+   "marker": 124,
+   "name": "Spirzinger",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2066,
+   "ascent_m": 790,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "124a",
+   "marker": 124,
+   "name": "Kleine Pleißlingkeil",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2417,
+   "ascent_m": 1160,
+   "time": "3:30",
+   "time_h": 3.5,
+   "grade": "N-",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "125",
+   "marker": 125,
+   "name": "Aignerhöhe",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2104,
+   "ascent_m": 760,
+   "time": "2:15",
+   "time_h": 2.25,
+   "grade": "L",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "125a",
+   "marker": 125,
+   "name": "Schöpfing",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2143,
+   "ascent_m": 800,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "126",
+   "marker": 126,
+   "name": "Schilchegg",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2040,
+   "ascent_m": 940,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "126a",
+   "marker": 126,
+   "name": "Benzegg",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2076,
+   "ascent_m": 980,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "126b",
+   "marker": 126,
+   "name": "Liebeseck",
+   "region": "12 Nizke Ture",
+   "altitude_m": 2305,
+   "ascent_m": 1210,
+   "time": "3:45",
+   "time_h": 3.75,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "127",
+   "marker": 127,
+   "name": "Gmeineck",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2592,
+   "ascent_m": 1520,
+   "time": "4:30",
+   "time_h": 4.5,
+   "grade": "L",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "128",
+   "marker": 128,
+   "name": "Gurglitzen",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2352,
+   "ascent_m": 1030,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N-",
+   "period": "Dec–Mar",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar"
+   ]
+  },
+  {
+   "id": "129",
+   "marker": 129,
+   "name": "Stubeck",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2370,
+   "ascent_m": 720,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "130",
+   "marker": 130,
+   "name": "Faschaunereck",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2614,
+   "ascent_m": 1010,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "N",
+   "period": "Jan–Apr",
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "131",
+   "marker": 131,
+   "name": "Hochalmspitze",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3360,
+   "ascent_m": 2170,
+   "time": "7:00",
+   "time_h": 7.0,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "132",
+   "marker": 132,
+   "name": "Kölnbreinspitze",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2934,
+   "ascent_m": 1010,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "133",
+   "marker": 133,
+   "name": "Oberlercherspitz",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3107,
+   "ascent_m": 1300,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "134",
+   "marker": 134,
+   "name": "Ankogel",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3252,
+   "ascent_m": 670,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "P",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "134a",
+   "marker": 134,
+   "name": "Westrinne",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3252,
+   "ascent_m": 670,
+   "time": "2:30",
+   "time_h": 2.5,
+   "grade": "T",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "135",
+   "marker": 135,
+   "name": "Romaten Spitze",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2696,
+   "ascent_m": 1020,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "136",
+   "marker": 136,
+   "name": "Strasskopf",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2401,
+   "ascent_m": 1000,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "L",
+   "period": "Dec–Apr",
+   "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "137",
+   "marker": 137,
+   "name": "Stellkopf",
+   "region": "13 Visoke Ture",
+   "altitude_m": 2852,
+   "ascent_m": 980,
+   "time": "3:00",
+   "time_h": 3.0,
+   "grade": "N-",
+   "period": "Feb–Apr",
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "id": "138",
+   "marker": 138,
+   "name": "Hoher Sonnblick",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3106,
+   "ascent_m": 1580,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "138a",
+   "marker": 138,
+   "name": "Hocharn",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3254,
+   "ascent_m": 1730,
+   "time": "5:30",
+   "time_h": 5.5,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "139",
+   "marker": 139,
+   "name": "Brennkogel",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3018,
+   "ascent_m": 1090,
+   "time": "3:15",
+   "time_h": 3.25,
+   "grade": "N+",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "139a",
+   "marker": 139,
+   "name": "Dostop od Elendgrube",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3018,
+   "ascent_m": 690,
+   "time": "2:00",
+   "time_h": 2.0,
+   "grade": "N",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "140",
+   "marker": 140,
+   "name": "Johannisberg",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3453,
+   "ascent_m": 1100,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N-",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "140a",
+   "marker": 140,
+   "name": "Mittlerer Bärenkopf",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3357,
+   "ascent_m": 1000,
+   "time": "4:00",
+   "time_h": 4.0,
+   "grade": "N",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "140b",
+   "marker": 140,
+   "name": "Hohe Riffl",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3338,
+   "ascent_m": 980,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "N-",
+   "period": "May–Jun",
+   "months": [
+    "May",
+    "Jun"
+   ]
+  },
+  {
+   "id": "141",
+   "marker": 141,
+   "name": "Großvenediger",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3657,
+   "ascent_m": 2180,
+   "time": "8:00",
+   "time_h": 8.0,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "142",
+   "marker": 142,
+   "name": "Östliche Simonyspitze",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3442,
+   "ascent_m": 2040,
+   "time": "7:00",
+   "time_h": 7.0,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "142a",
+   "marker": 142,
+   "name": "Mittlerer Maurerkeeskopf",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3283,
+   "ascent_m": 1880,
+   "time": "6:30",
+   "time_h": 6.5,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "142b",
+   "marker": 142,
+   "name": "Mittlere Malhamspitze",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3364,
+   "ascent_m": 1960,
+   "time": "6:30",
+   "time_h": 6.5,
+   "grade": "N",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "143",
+   "marker": 143,
+   "name": "Großglockner",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3798,
+   "ascent_m": 1860,
+   "time": "7:00",
+   "time_h": 7.0,
+   "grade": "P",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "id": "143a",
+   "marker": 143,
+   "name": "Greben nad Teufelskampom",
+   "region": "13 Visoke Ture",
+   "altitude_m": 3550,
+   "ascent_m": 1610,
+   "time": "5:00",
+   "time_h": 5.0,
+   "grade": "N+",
+   "period": "Mar–May",
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  }
+ ]
+}

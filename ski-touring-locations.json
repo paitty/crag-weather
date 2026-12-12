@@ -1,5 +1,5 @@
 {
-  "_note": "Ski tours in Slovenia (blue = easy, red = medium, black = difficult), read off a photo of a ski touring guidebook map (Julian Alps / Karavanke / Kamnik-Savinja Alps). px = pixel position in the 1024x576 photo. Coordinates are georeferenced from the photo and are approximate (about 2-4 km).",
+  "_note": "Ski tours in Slovenia (blue = easy L/N-, red = moderate N/N+, black = demanding P- and harder), read off a photo of a ski touring guidebook map (Julian Alps / Karavanke / Kamnik-Savinja Alps). px = pixel position in the 1024x576 photo. Coordinates are georeferenced from the photo and are approximate (about 2-4 km).",
   "points": [
     {
       "n": 1,
@@ -242,7 +242,8 @@
       "px": [
         619,
         283
-      ]
+      ],
+      "note": "No tour 30 in the tour table"
     },
     {
       "n": 31,
@@ -326,12 +327,12 @@
     },
     {
       "n": 41,
-      "color": "black",
+      "color": "blue",
       "px": [
         520,
         276
       ],
-      "note": "Mostly hidden behind 40 and the spine: colour uncertain"
+      "note": "Mostly hidden behind 40 on the map photo: colour taken from the tour table (N-)"
     },
     {
       "n": 42,
@@ -427,7 +428,8 @@
       "px": [
         499,
         422
-      ]
+      ],
+      "note": "Blue on the map, although the tour table grade suggests otherwise"
     },
     {
       "n": 54,
@@ -611,7 +613,8 @@
       "px": [
         428,
         284
-      ]
+      ],
+      "note": "Blue on the map, although the tour table grade suggests otherwise"
     },
     {
       "n": 77,
@@ -918,19 +921,19 @@
       ]
     },
     {
-      "n": 126,
-      "color": "blue",
-      "px": [
-        258,
-        21
-      ]
-    },
-    {
       "n": 127,
       "color": "blue",
       "px": [
         277,
         26
+      ]
+    },
+    {
+      "n": 128,
+      "color": "blue",
+      "px": [
+        258,
+        21
       ]
     }
   ]
