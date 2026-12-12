@@ -8,8 +8,12 @@
         694,
         525
       ],
-      "note": "Arrow points south: actual location is off the map edge, further south",
-      "Distance": 98.4
+      "note": "Placed by hand: Snežnik (1796 m), west side where the route from Sviščaki comes up. Not read from the map photo",
+      "location": [
+        45.5886,
+        14.4383
+      ],
+      "avalanche_region": "SI-16"
     },
     {
       "n": 2,
@@ -18,8 +22,12 @@
         709,
         525
       ],
-      "note": "Arrow points south: actual location is off the map edge, further south",
-      "Distance": 96.0
+      "note": "Placed by hand: Snežnik (1796 m), north side. Not read from the map photo",
+      "location": [
+        45.5975,
+        14.447
+      ],
+      "avalanche_region": "SI-16"
     },
     {
       "n": 3,
@@ -28,8 +36,12 @@
         551,
         530
       ],
-      "note": "Arrow points south: actual location is off the map edge, further south",
-      "Distance": 140.0
+      "note": "Placed by hand: Javornik (1240 m) above Črni Vrh nad Idrijo. Not read from the map photo",
+      "location": [
+        45.946,
+        14.065
+      ],
+      "avalanche_region": "SI-13"
     },
     {
       "n": 4,
@@ -38,7 +50,7 @@
         557,
         459
       ],
-      "Distance": 148.9
+      "avalanche_region": "SI-11"
     },
     {
       "n": 5,
@@ -47,7 +59,7 @@
         546,
         418
       ],
-      "Distance": 171.5
+      "avalanche_region": "SI-8"
     },
     {
       "n": 6,
@@ -56,7 +68,7 @@
         517,
         457
       ],
-      "Distance": 181.1
+      "avalanche_region": "SI-11"
     },
     {
       "n": 7,
@@ -65,7 +77,7 @@
         521,
         438
       ],
-      "Distance": 184.2
+      "avalanche_region": "SI-11"
     },
     {
       "n": 8,
@@ -74,7 +86,7 @@
         813,
         347
       ],
-      "Distance": 154.1
+      "avalanche_region": "SI-4"
     },
     {
       "n": 9,
@@ -83,7 +95,7 @@
         802,
         362
       ],
-      "Distance": 132.0
+      "avalanche_region": "SI-4"
     },
     {
       "n": 10,
@@ -92,7 +104,7 @@
         763,
         317
       ],
-      "Distance": 176.8
+      "avalanche_region": "SI-4"
     },
     {
       "n": 11,
@@ -101,7 +113,7 @@
         783,
         322
       ],
-      "Distance": 206.8
+      "avalanche_region": "SI-4"
     },
     {
       "n": 12,
@@ -110,7 +122,7 @@
         802,
         289
       ],
-      "Distance": 170.5
+      "avalanche_region": "SI-4"
     },
     {
       "n": 13,
@@ -119,7 +131,7 @@
         744,
         313
       ],
-      "Distance": 162.4
+      "avalanche_region": "SI-4"
     },
     {
       "n": 14,
@@ -128,7 +140,7 @@
         752,
         324
       ],
-      "Distance": 161.0
+      "avalanche_region": "SI-3"
     },
     {
       "n": 15,
@@ -137,7 +149,7 @@
         738,
         323
       ],
-      "Distance": 162.1
+      "avalanche_region": "SI-3"
     },
     {
       "n": 16,
@@ -146,7 +158,7 @@
         725,
         321
       ],
-      "Distance": 153.7
+      "avalanche_region": "SI-3"
     },
     {
       "n": 17,
@@ -155,7 +167,7 @@
         737,
         337
       ],
-      "Distance": 147.0
+      "avalanche_region": "SI-3"
     },
     {
       "n": 18,
@@ -164,7 +176,7 @@
         721,
         308
       ],
-      "Distance": 159.6
+      "avalanche_region": "SI-3"
     },
     {
       "n": 19,
@@ -173,7 +185,7 @@
         733,
         305
       ],
-      "Distance": 155.7
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 20,
@@ -182,7 +194,7 @@
         723,
         296
       ],
-      "Distance": 149.9
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 21,
@@ -191,7 +203,7 @@
         671,
         332
       ],
-      "Distance": 179.2
+      "avalanche_region": "SI-3"
     },
     {
       "n": 22,
@@ -200,7 +212,7 @@
         602,
         323
       ],
-      "Distance": 202.9
+      "avalanche_region": "SI-2"
     },
     {
       "n": 23,
@@ -209,7 +221,7 @@
         793,
         234
       ],
-      "Distance": 200.7
+      "avalanche_region": "SI-4"
     },
     {
       "n": 24,
@@ -218,7 +230,7 @@
         778,
         265
       ],
-      "Distance": 173.6
+      "avalanche_region": "SI-4"
     },
     {
       "n": 25,
@@ -227,7 +239,7 @@
         686,
         244
       ],
-      "Distance": 164.4
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 26,
@@ -236,7 +248,7 @@
         668,
         315
       ],
-      "Distance": 193.7
+      "avalanche_region": "SI-3"
     },
     {
       "n": 27,
@@ -245,7 +257,7 @@
         667,
         275
       ],
-      "Distance": 206.9
+      "avalanche_region": "SI-2"
     },
     {
       "n": 28,
@@ -254,7 +266,7 @@
         646,
         279
       ],
-      "Distance": 171.3
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 29,
@@ -263,7 +275,7 @@
         622,
         294
       ],
-      "Distance": 133.7
+      "avalanche_region": "SI-2"
     },
     {
       "n": 30,
@@ -273,7 +285,7 @@
         283
       ],
       "note": "No tour 30 in the tour table",
-      "Distance": 224.5
+      "avalanche_region": "SI-2"
     },
     {
       "n": 31,
@@ -282,7 +294,7 @@
         594,
         289
       ],
-      "Distance": 141.5
+      "avalanche_region": "SI-2"
     },
     {
       "n": 32,
@@ -291,7 +303,7 @@
         594,
         301
       ],
-      "Distance": 165.1
+      "avalanche_region": "SI-2"
     },
     {
       "n": 33,
@@ -300,7 +312,7 @@
         584,
         293
       ],
-      "Distance": 210.8
+      "avalanche_region": "SI-2"
     },
     {
       "n": 34,
@@ -309,7 +321,7 @@
         583,
         281
       ],
-      "Distance": 188.1
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 35,
@@ -318,7 +330,7 @@
         571,
         286
       ],
-      "Distance": 192.5
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 36,
@@ -327,7 +339,7 @@
         571,
         297
       ],
-      "Distance": 186.2
+      "avalanche_region": "SI-1"
     },
     {
       "n": 37,
@@ -336,7 +348,7 @@
         567,
         275
       ],
-      "Distance": 199.3
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 38,
@@ -345,7 +357,7 @@
         551,
         285
       ],
-      "Distance": 190.9
+      "avalanche_region": "SI-1"
     },
     {
       "n": 39,
@@ -354,7 +366,7 @@
         536,
         276
       ],
-      "Distance": 179.7
+      "avalanche_region": "SI-1"
     },
     {
       "n": 40,
@@ -363,7 +375,7 @@
         527,
         277
       ],
-      "Distance": 149.9
+      "avalanche_region": "SI-1"
     },
     {
       "n": 41,
@@ -373,7 +385,7 @@
         276
       ],
       "note": "Mostly hidden behind 40 on the map photo: colour taken from the tour table (N-)",
-      "Distance": 137.6
+      "avalanche_region": "SI-1"
     },
     {
       "n": 42,
@@ -382,7 +394,7 @@
         513,
         275
       ],
-      "Distance": 140.6
+      "avalanche_region": "SI-1"
     },
     {
       "n": 43,
@@ -391,7 +403,7 @@
         506,
         266
       ],
-      "Distance": 218.6
+      "avalanche_region": "SI-1"
     },
     {
       "n": 44,
@@ -400,7 +412,7 @@
         493,
         257
       ],
-      "Distance": 180.9
+      "avalanche_region": "SI-1"
     },
     {
       "n": 45,
@@ -409,7 +421,7 @@
         483,
         251
       ],
-      "Distance": 188.6
+      "avalanche_region": "SI-1"
     },
     {
       "n": 46,
@@ -418,7 +430,7 @@
         460,
         251
       ],
-      "Distance": 160.4
+      "avalanche_region": "SI-1"
     },
     {
       "n": 47,
@@ -427,7 +439,7 @@
         499,
         317
       ],
-      "Distance": 203.8
+      "avalanche_region": "SI-7"
     },
     {
       "n": 48,
@@ -436,7 +448,7 @@
         497,
         326
       ],
-      "Distance": 213.1
+      "avalanche_region": "SI-7"
     },
     {
       "n": 49,
@@ -445,7 +457,7 @@
         492,
         334
       ],
-      "Distance": 187.3
+      "avalanche_region": "SI-8"
     },
     {
       "n": 50,
@@ -454,7 +466,7 @@
         489,
         352
       ],
-      "Distance": 186.9
+      "avalanche_region": "SI-8"
     },
     {
       "n": 51,
@@ -463,7 +475,7 @@
         486,
         341
       ],
-      "Distance": 187.1
+      "avalanche_region": "SI-8"
     },
     {
       "n": 52,
@@ -472,7 +484,7 @@
         518,
         419
       ],
-      "Distance": 164.4
+      "avalanche_region": "SI-10"
     },
     {
       "n": 53,
@@ -482,7 +494,7 @@
         422
       ],
       "note": "Blue on the map, although the tour table grade suggests otherwise",
-      "Distance": 177.1
+      "avalanche_region": "SI-10"
     },
     {
       "n": 54,
@@ -491,7 +503,7 @@
         484,
         423
       ],
-      "Distance": 202.1
+      "avalanche_region": "SI-10"
     },
     {
       "n": 55,
@@ -500,7 +512,7 @@
         433,
         401
       ],
-      "Distance": 216.2
+      "avalanche_region": "SI-10"
     },
     {
       "n": 56,
@@ -509,7 +521,7 @@
         391,
         384
       ],
-      "Distance": 214.5
+      "avalanche_region": "SI-10"
     },
     {
       "n": 57,
@@ -518,7 +530,7 @@
         417,
         381
       ],
-      "Distance": 214.0
+      "avalanche_region": "SI-10"
     },
     {
       "n": 58,
@@ -527,7 +539,7 @@
         420,
         363
       ],
-      "Distance": 202.2
+      "avalanche_region": "SI-7"
     },
     {
       "n": 59,
@@ -536,7 +548,7 @@
         448,
         357
       ],
-      "Distance": 167.7
+      "avalanche_region": "SI-7"
     },
     {
       "n": 60,
@@ -545,7 +557,7 @@
         465,
         351
       ],
-      "Distance": 176.1
+      "avalanche_region": "SI-7"
     },
     {
       "n": 61,
@@ -554,7 +566,7 @@
         436,
         371
       ],
-      "Distance": 168.8
+      "avalanche_region": "SI-10"
     },
     {
       "n": 62,
@@ -563,7 +575,7 @@
         468,
         339
       ],
-      "Distance": 171.8
+      "avalanche_region": "SI-7"
     },
     {
       "n": 63,
@@ -572,7 +584,7 @@
         457,
         335
       ],
-      "Distance": 188.9
+      "avalanche_region": "SI-7"
     },
     {
       "n": 64,
@@ -581,7 +593,7 @@
         472,
         328
       ],
-      "Distance": 159.2
+      "avalanche_region": "SI-7"
     },
     {
       "n": 65,
@@ -590,7 +602,7 @@
         481,
         326
       ],
-      "Distance": 213.5
+      "avalanche_region": "SI-7"
     },
     {
       "n": 66,
@@ -599,7 +611,7 @@
         482,
         315
       ],
-      "Distance": 213.5
+      "avalanche_region": "SI-7"
     },
     {
       "n": 67,
@@ -608,7 +620,7 @@
         472,
         316
       ],
-      "Distance": 159.2
+      "avalanche_region": "SI-7"
     },
     {
       "n": 68,
@@ -617,7 +629,7 @@
         448,
         320
       ],
-      "Distance": 188.9
+      "avalanche_region": "SI-7"
     },
     {
       "n": 69,
@@ -626,7 +638,7 @@
         454,
         307
       ],
-      "Distance": 159.2
+      "avalanche_region": "SI-7"
     },
     {
       "n": 70,
@@ -635,7 +647,7 @@
         465,
         302
       ],
-      "Distance": 157.2
+      "avalanche_region": "SI-7"
     },
     {
       "n": 71,
@@ -644,7 +656,7 @@
         475,
         287
       ],
-      "Distance": 149.7
+      "avalanche_region": "SI-7"
     },
     {
       "n": 72,
@@ -653,7 +665,7 @@
         465,
         286
       ],
-      "Distance": 152.4
+      "avalanche_region": "SI-7"
     },
     {
       "n": 73,
@@ -662,7 +674,7 @@
         455,
         290
       ],
-      "Distance": 162.0
+      "avalanche_region": "SI-7"
     },
     {
       "n": 74,
@@ -671,7 +683,7 @@
         446,
         297
       ],
-      "Distance": 162.5
+      "avalanche_region": "SI-7"
     },
     {
       "n": 75,
@@ -680,7 +692,7 @@
         427,
         299
       ],
-      "Distance": 170.1
+      "avalanche_region": "SI-7"
     },
     {
       "n": 76,
@@ -690,7 +702,7 @@
         284
       ],
       "note": "Blue on the map, although the tour table grade suggests otherwise",
-      "Distance": 165.8
+      "avalanche_region": "SI-7"
     },
     {
       "n": 77,
@@ -699,7 +711,7 @@
         419,
         293
       ],
-      "Distance": 167.5
+      "avalanche_region": "SI-7"
     },
     {
       "n": 78,
@@ -708,7 +720,7 @@
         412,
         303
       ],
-      "Distance": 194.3
+      "avalanche_region": "SI-7"
     },
     {
       "n": 79,
@@ -717,7 +729,7 @@
         398,
         305
       ],
-      "Distance": 191.0
+      "avalanche_region": "SI-7"
     },
     {
       "n": 80,
@@ -726,7 +738,7 @@
         399,
         292
       ],
-      "Distance": 227.0
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 81,
@@ -735,7 +747,7 @@
         389,
         278
       ],
-      "Distance": 193.0
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 82,
@@ -744,7 +756,7 @@
         404,
         397
       ],
-      "Distance": 229.4
+      "avalanche_region": "SI-10"
     },
     {
       "n": 83,
@@ -753,7 +765,7 @@
         390,
         397
       ],
-      "Distance": 239.8
+      "avalanche_region": "SI-10"
     },
     {
       "n": 84,
@@ -762,7 +774,7 @@
         359,
         385
       ],
-      "Distance": 226.7
+      "avalanche_region": "SI-10"
     },
     {
       "n": 85,
@@ -771,7 +783,7 @@
         426,
         341
       ],
-      "Distance": 209.7
+      "avalanche_region": "SI-7"
     },
     {
       "n": 86,
@@ -780,7 +792,7 @@
         454,
         347
       ],
-      "Distance": 176.1
+      "avalanche_region": "SI-7"
     },
     {
       "n": 87,
@@ -789,7 +801,7 @@
         437,
         306
       ],
-      "Distance": 178.0
+      "avalanche_region": "SI-7"
     },
     {
       "n": 88,
@@ -798,7 +810,7 @@
         387,
         288
       ],
-      "Distance": 198.7
+      "avalanche_region": "SI-6"
     },
     {
       "n": 89,
@@ -807,7 +819,7 @@
         370,
         288
       ],
-      "Distance": 194.6
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 90,
@@ -816,7 +828,7 @@
         297,
         396
       ],
-      "Distance": 299.7
+      "avalanche_region": "SI-9"
     },
     {
       "n": 91,
@@ -825,7 +837,7 @@
         285,
         355
       ],
-      "Distance": 237.9
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 92,
@@ -834,7 +846,7 @@
         304,
         349
       ],
-      "Distance": 243.2
+      "avalanche_region": "SI-6"
     },
     {
       "n": 93,
@@ -843,7 +855,7 @@
         287,
         335
       ],
-      "Distance": 197.3
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 94,
@@ -852,7 +864,7 @@
         302,
         331
       ],
-      "Distance": 200.6
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 95,
@@ -861,7 +873,7 @@
         317,
         327
       ],
-      "Distance": 194.6
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 96,
@@ -870,7 +882,7 @@
         272,
         306
       ],
-      "Distance": 209.5
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 97,
@@ -879,7 +891,7 @@
         283,
         299
       ],
-      "Distance": 225.9
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 98,
@@ -888,7 +900,7 @@
         292,
         306
       ],
-      "Distance": 204.1
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 99,
@@ -897,7 +909,7 @@
         301,
         309
       ],
-      "Distance": 215.6
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 100,
@@ -906,7 +918,7 @@
         313,
         301
       ],
-      "Distance": 222.5
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 101,
@@ -915,7 +927,7 @@
         326,
         303
       ],
-      "Distance": 220.5
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 102,
@@ -924,7 +936,7 @@
         331,
         289
       ],
-      "Distance": 223.0
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 103,
@@ -933,7 +945,7 @@
         326,
         273
       ],
-      "Distance": 204.8
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 104,
@@ -942,7 +954,7 @@
         317,
         288
       ],
-      "Distance": 205.9
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 105,
@@ -951,7 +963,7 @@
         285,
         274
       ],
-      "Distance": 234.0
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 106,
@@ -960,7 +972,7 @@
         306,
         293
       ],
-      "Distance": 200.3
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 107,
@@ -969,7 +981,7 @@
         293,
         293
       ],
-      "Distance": 197.3
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 108,
@@ -978,7 +990,7 @@
         292,
         223
       ],
-      "Distance": 275.5
+      "avalanche_region": "AT-02-16"
     },
     {
       "n": 109,
@@ -987,7 +999,7 @@
         388,
         194
       ],
-      "Distance": 206.7
+      "avalanche_region": "AT-02-13"
     },
     {
       "n": 114,
@@ -996,7 +1008,7 @@
         713,
         47
       ],
-      "Distance": 202.9
+      "avalanche_region": "AT-02-06-02"
     },
     {
       "n": 115,
@@ -1005,7 +1017,7 @@
         483,
         62
       ],
-      "Distance": 206.5
+      "avalanche_region": "AT-02-05-02"
     },
     {
       "n": 116,
@@ -1014,7 +1026,7 @@
         432,
         18
       ],
-      "Distance": 270.4
+      "avalanche_region": "AT-06-18-03"
     },
     {
       "n": 117,
@@ -1023,7 +1035,7 @@
         402,
         11
       ],
-      "Distance": 223.8
+      "avalanche_region": "AT-02-04-01"
     },
     {
       "n": 118,
@@ -1032,7 +1044,7 @@
         406,
         46
       ],
-      "Distance": 199.2
+      "avalanche_region": "AT-02-04-01"
     },
     {
       "n": 127,
@@ -1041,7 +1053,7 @@
         277,
         26
       ],
-      "Distance": 238.2
+      "avalanche_region": "AT-02-03-01-02"
     },
     {
       "n": 128,
@@ -1050,7 +1062,7 @@
         258,
         21
       ],
-      "Distance": 288.0
+      "avalanche_region": "AT-02-03-01-02"
     }
   ]
 }
