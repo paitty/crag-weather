@@ -46,14 +46,17 @@ details li { margin:3px 0; }
 <div class="header-card">
   <h1>Ski touring in Slovenia</h1>
   <p>208 tours from a ski touring guidebook: Slovenian pre-Alps, Kamnik-Savinja Alps, Karavanke, Julian Alps,
-     and neighbouring Austria/Italy. Updated on 12/12/2026 11:17</p>
+     and neighbouring Austria/Italy. Updated on 12/12/2026 11:32</p>
   <div class="filters">
     <label>Search<input type="search" id="fSearch" placeholder="name or number" oninput="apply()"></label>
     <label>Area<select id="fRegion" onchange="apply()"><option value="">All areas</option><option value="01 Predalpsko hribovje">Predalpsko hribovje</option><option value="02 Kamniško-Savinjske Alpe">Kamniško-Savinjske Alpe</option><option value="03 Karavanke">Karavanke</option><option value="04 Pokljuka">Pokljuka</option><option value="05 Baška grapa in Bohinj">Baška grapa in Bohinj</option><option value="06 Krma, Kot, Vrata">Krma, Kot, Vrata</option><option value="07 Od Martuljka do Mangartskih jezer">Od Martuljka do Mangartskih jezer</option><option value="08 Posočje">Posočje</option><option value="09 Zahodne Julijske Alpe">Zahodne Julijske Alpe</option><option value="10 Karnijske in Ziljske Alpe">Karnijske in Ziljske Alpe</option><option value="11 Labotniške in Krške Alpe">Labotniške in Krške Alpe</option><option value="12 Nizke Ture">Nizke Ture</option><option value="13 Visoke Ture">Visoke Ture</option></select></label>
     <label>Good in<select id="fMonth" onchange="apply()"><option value="">Any month</option><option>Dec</option><option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option><option>May</option><option>Jun</option></select></label>
-    <label>Max grade<select id="fGrade" onchange="apply()"><option value="">Any grade</option><option value="1">L</option><option value="3">N-</option><option value="4">N</option><option value="5">N+</option><option value="6">P-</option><option value="7">P</option><option value="8">P+</option><option value="9">T-</option><option value="10">T</option><option value="11">T+</option><option value="12">Z-</option><option value="13">Z</option><option value="16">I</option></select></label>
+    <label>Max grade<select id="fGrade" onchange="apply()"><option value="">Any grade</option><option value="1">L (easy)</option><option value="3">N- (moderate)</option><option value="4">N (moderate)</option><option value="5">N+ (moderate)</option><option value="6">P- (fairly difficult)</option><option value="7">P (fairly difficult)</option><option value="8">P+ (fairly difficult)</option><option value="9">T- (difficult)</option><option value="10">T (difficult)</option><option value="11">T+ (difficult)</option><option value="12">Z- (very difficult)</option><option value="13">Z (very difficult)</option><option value="16">I (extremely difficult)</option></select></label>
     <label>Max ascent<select id="fAscent" onchange="apply()"><option value="">Any</option>
       <option>600</option><option>800</option><option>1000</option><option>1200</option><option>1500</option></select></label>
+    <label>Max drive from Zagreb<select id="fDrive" onchange="apply()"><option value="">Any</option>
+      <option value="90">1:30 h</option><option value="120">2:00 h</option><option value="150">2:30 h</option>
+      <option value="180">3:00 h</option><option value="240">4:00 h</option><option value="300">5:00 h</option></select></label>
     <label>Max time<select id="fTime" onchange="apply()"><option value="">Any</option>
       <option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option><option value="5">5 h</option></select></label>
   </div>
@@ -67,7 +70,8 @@ details li { margin:3px 0; }
   <details>
     <summary>How to read this</summary>
     <ul>
-      <li><b>Grade</b> (book's <i>ocena</i>), from easiest to hardest: L, N, P, T, Z, I, each with &minus;/+. The marker colour follows it: blue = L/N&minus;, red = N/N+, black = P&minus; and harder.</li>
+      <li><b>Grade</b> (book's <i>ocena</i>), from easiest to hardest: L <i>lahko</i> = easy, N = moderate, P = fairly difficult, T <i>težko</i> = difficult, Z <i>zelo težko</i> = very difficult, I = extremely difficult, each with &minus;/+. This looks like the French ski-touring scale (F, PD, AD, D, TD, ED) in Slovenian; the English words are our reading, not the book's. The marker colour follows it: blue = L/N&minus;, red = N/N+, black = P&minus; and harder.</li>
+      <li><b>Drive</b> = approximate driving time from Zagreb to the marker (OSRM router, same as the climbing/skiing tables). Tours without a marker have none and are hidden when that filter is set.</li>
       <li><b>Height</b> = top of the tour, <b>ascent</b> = height gain, <b>time</b> = ascent time (h:mm), <b>season</b> = best period in the book.</li>
       <li>Variants such as 5a or 13b start from the same area and share the marker of the main tour.</li>
       <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1&ndash;3 are south of the map's edge. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
@@ -82,7 +86,7 @@ details li { margin:3px 0; }
 <div class="table-wrapper">
 <table class="myTable" id="tourTable">
 <thead><tr><th data-k="num">#</th><th data-k="name">Tour</th><th data-k="region">Area</th><th data-k="altitude_m">Height</th>
-<th data-k="ascent_m">Ascent</th><th data-k="time_h">Time</th><th data-k="rank">Grade</th><th data-k="m0">Season</th><th>Links</th></tr></thead>
+<th data-k="ascent_m">Ascent</th><th data-k="time_h">Time</th><th data-k="rank">Grade</th><th data-k="m0">Season</th><th data-k="drive">Drive</th><th>Links</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -91,6 +95,9 @@ const TOURS = [{"id": "1", "marker": 1, "name": "Snežnik s Sviščakov", "regio
 const MARKERS = [{"n": 1, "color": "blue", "px": [694, 525], "note": "Arrow points south: actual location is off the map edge, further south", "lat": 46.05243, "lon": 14.41279}, {"n": 2, "color": "red", "px": [709, 525], "note": "Arrow points south: actual location is off the map edge, further south", "lat": 46.04889, "lon": 14.44643}, {"n": 3, "color": "blue", "px": [551, 530], "note": "Arrow points south: actual location is off the map edge, further south", "lat": 46.07862, "lon": 14.09104}, {"n": 4, "color": "red", "px": [557, 459], "lat": 46.18381, "lon": 14.11914}, {"n": 5, "color": "red", "px": [546, 418], "lat": 46.24796, "lon": 14.10292}, {"n": 6, "color": "blue", "px": [517, 457], "lat": 46.1571, "lon": 13.96509}, {"n": 7, "color": "red", "px": [521, 438], "lat": 46.18818, "lon": 13.97306}, {"n": 8, "color": "blue", "px": [813, 347], "lat": 46.29165, "lon": 14.7164}, {"n": 9, "color": "blue", "px": [802, 362], "lat": 46.27172, "lon": 14.68864}, {"n": 10, "color": "black", "px": [763, 317], "lat": 46.34848, "lon": 14.61045}, {"n": 11, "color": "red", "px": [783, 322], "lat": 46.33626, "lon": 14.65427}, {"n": 12, "color": "blue", "px": [802, 289], "lat": 46.38133, "lon": 14.70369}, {"n": 13, "color": "black", "px": [744, 313], "lat": 46.35896, "lon": 14.56866}, {"n": 14, "color": "red", "px": [752, 324], "lat": 46.34056, "lon": 14.58433}, {"n": 15, "color": "black", "px": [738, 323], "lat": 46.34536, "lon": 14.55314}, {"n": 16, "color": "black", "px": [725, 321], "lat": 46.35143, "lon": 14.5244}, {"n": 17, "color": "red", "px": [737, 337], "lat": 46.32457, "lon": 14.54801}, {"n": 18, "color": "black", "px": [721, 308], "lat": 46.37189, "lon": 14.51811}, {"n": 19, "color": "black", "px": [733, 305], "lat": 46.37357, "lon": 14.54564}, {"n": 20, "color": "red", "px": [723, 296], "lat": 46.38944, "lon": 14.52507}, {"n": 21, "color": "black", "px": [671, 332], "lat": 46.34764, "lon": 14.40101}, {"n": 22, "color": "red", "px": [602, 323], "lat": 46.37741, "lon": 14.24812}, {"n": 23, "color": "blue", "px": [793, 234], "lat": 46.46603, "lon": 14.69485}, {"n": 24, "color": "red", "px": [778, 265], "lat": 46.42302, "lon": 14.65482}, {"n": 25, "color": "red", "px": [686, 244], "lat": 46.47623, "lon": 14.45281}, {"n": 26, "color": "blue", "px": [668, 315], "lat": 46.37387, "lon": 14.39779}, {"n": 27, "color": "black", "px": [667, 275], "lat": 46.43416, "lon": 14.4038}, {"n": 28, "color": "red", "px": [646, 279], "lat": 46.43311, "lon": 14.35587}, {"n": 29, "color": "red", "px": [622, 294], "lat": 46.41624, "lon": 14.29895}, {"n": 30, "color": "red", "px": [619, 283], "note": "No tour 30 in the tour table", "lat": 46.43346, "lon": 14.29449}, {"n": 31, "color": "blue", "px": [594, 289], "lat": 46.43035, "lon": 14.23719}, {"n": 32, "color": "black", "px": [594, 301], "lat": 46.41233, "lon": 14.23471}, {"n": 33, "color": "black", "px": [584, 293], "lat": 46.4267, "lon": 14.21393}, {"n": 34, "color": "black", "px": [583, 281], "lat": 46.44495, "lon": 14.21416}, {"n": 35, "color": "red", "px": [571, 286], "lat": 46.44027, "lon": 14.18622}, {"n": 36, "color": "red", "px": [571, 297], "lat": 46.42376, "lon": 14.18395}, {"n": 37, "color": "red", "px": [567, 275], "lat": 46.45773, "lon": 14.17952}, {"n": 38, "color": "black", "px": [551, 285], "lat": 46.44649, "lon": 14.14157}, {"n": 39, "color": "blue", "px": [536, 276], "lat": 46.46353, "lon": 14.10978}, {"n": 40, "color": "blue", "px": [527, 277], "lat": 46.46415, "lon": 14.08939}, {"n": 41, "color": "blue", "px": [520, 276], "note": "Mostly hidden behind 40 on the map photo: colour taken from the tour table (N-)", "lat": 46.45563, "lon": 13.95986}, {"n": 42, "color": "red", "px": [513, 275], "lat": 46.45777, "lon": 13.9436}, {"n": 43, "color": "blue", "px": [506, 266], "lat": 46.4731, "lon": 13.9268}, {"n": 44, "color": "red", "px": [493, 257], "lat": 46.48886, "lon": 13.89613}, {"n": 45, "color": "red", "px": [483, 251], "lat": 46.49945, "lon": 13.87259}, {"n": 46, "color": "blue", "px": [460, 251], "lat": 46.50104, "lon": 13.81939}, {"n": 47, "color": "blue", "px": [499, 317], "lat": 46.38941, "lon": 13.91404}, {"n": 48, "color": "blue", "px": [497, 326], "lat": 46.37469, "lon": 13.91002}, {"n": 49, "color": "red", "px": [492, 334], "lat": 46.36183, "lon": 13.89899}, {"n": 50, "color": "red", "px": [489, 352], "lat": 46.33233, "lon": 13.89326}, {"n": 51, "color": "red", "px": [486, 341], "lat": 46.3507, "lon": 13.88558}, {"n": 52, "color": "red", "px": [518, 419], "lat": 46.21975, "lon": 13.96485}, {"n": 53, "color": "blue", "px": [499, 422], "note": "Blue on the map, although the tour table grade suggests otherwise", "lat": 46.21611, "lon": 13.9211}, {"n": 54, "color": "red", "px": [484, 423], "lat": 46.21549, "lon": 13.88646}, {"n": 55, "color": "red", "px": [433, 401], "lat": 46.25532, "lon": 13.76701}, {"n": 56, "color": "red", "px": [391, 384], "lat": 46.28628, "lon": 13.66871}, {"n": 57, "color": "blue", "px": [417, 381], "lat": 46.28944, "lon": 13.72865}, {"n": 58, "color": "blue", "px": [420, 363], "lat": 46.31894, "lon": 13.73438}, {"n": 59, "color": "blue", "px": [448, 357], "lat": 46.32691, "lon": 13.79875}, {"n": 60, "color": "red", "px": [465, 351], "lat": 46.33564, "lon": 13.83767}, {"n": 61, "color": "red", "px": [436, 371], "lat": 46.30463, "lon": 13.77193}, {"n": 62, "color": "red", "px": [468, 339], "lat": 46.35524, "lon": 13.84381}, {"n": 63, "color": "red", "px": [457, 335], "lat": 46.3626, "lon": 13.81809}, {"n": 64, "color": "black", "px": [472, 328], "lat": 46.37312, "lon": 13.85232}, {"n": 65, "color": "black", "px": [481, 326], "lat": 46.3758, "lon": 13.873}, {"n": 66, "color": "red", "px": [482, 315], "lat": 46.39388, "lon": 13.87458}, {"n": 67, "color": "red", "px": [472, 316], "lat": 46.39292, "lon": 13.85151}, {"n": 68, "color": "black", "px": [448, 320], "lat": 46.38798, "lon": 13.79626}, {"n": 69, "color": "black", "px": [454, 307], "lat": 46.40902, "lon": 13.80927}, {"n": 70, "color": "red", "px": [465, 302], "lat": 46.41652, "lon": 13.83438}, {"n": 71, "color": "black", "px": [475, 287], "lat": 46.44058, "lon": 13.8565}, {"n": 72, "color": "black", "px": [465, 286], "lat": 46.44292, "lon": 13.8333}, {"n": 73, "color": "black", "px": [455, 290], "lat": 46.43701, "lon": 13.81044}, {"n": 74, "color": "blue", "px": [446, 297], "lat": 46.42608, "lon": 13.79009}, {"n": 75, "color": "black", "px": [427, 299], "lat": 46.42409, "lon": 13.74628}, {"n": 76, "color": "blue", "px": [428, 284], "note": "Blue on the map, although the tour table grade suggests otherwise", "lat": 46.44878, "lon": 13.74758}, {"n": 77, "color": "red", "px": [419, 293], "lat": 46.43455, "lon": 13.72737}, {"n": 78, "color": "red", "px": [412, 303], "lat": 46.41852, "lon": 13.71185}, {"n": 79, "color": "black", "px": [398, 305], "lat": 46.41619, "lon": 13.67959}, {"n": 80, "color": "red", "px": [399, 292], "lat": 46.43758, "lon": 13.68103}, {"n": 81, "color": "black", "px": [389, 278], "lat": 46.46137, "lon": 13.65696}, {"n": 82, "color": "red", "px": [404, 397], "lat": 46.26393, "lon": 13.69966}, {"n": 83, "color": "black", "px": [390, 397], "lat": 46.26489, "lon": 13.66727}, {"n": 84, "color": "blue", "px": [359, 385], "lat": 46.28684, "lon": 13.59476}, {"n": 85, "color": "red", "px": [426, 341], "lat": 46.35484, "lon": 13.74678}, {"n": 86, "color": "black", "px": [454, 347], "lat": 46.343, "lon": 13.81196}, {"n": 87, "color": "black", "px": [437, 306], "lat": 46.41185, "lon": 13.76988}, {"n": 88, "color": "black", "px": [387, 288], "lat": 46.44501, "lon": 13.65301}, {"n": 89, "color": "blue", "px": [370, 288], "lat": 46.44618, "lon": 13.61368}, {"n": 90, "color": "blue", "px": [297, 396], "lat": 46.27296, "lon": 13.45207}, {"n": 91, "color": "black", "px": [285, 355], "lat": 46.34146, "lon": 13.42156}, {"n": 92, "color": "red", "px": [304, 349], "lat": 46.35006, "lon": 13.46511}, {"n": 93, "color": "red", "px": [287, 335], "lat": 46.37434, "lon": 13.42484}, {"n": 94, "color": "black", "px": [302, 331], "lat": 46.3799, "lon": 13.45927}, {"n": 95, "color": "black", "px": [317, 327], "lat": 46.38547, "lon": 13.4937}, {"n": 96, "color": "blue", "px": [272, 306], "lat": 46.42324, "lon": 13.38819}, {"n": 97, "color": "red", "px": [283, 299], "lat": 46.43403, "lon": 13.41317}, {"n": 98, "color": "black", "px": [292, 306], "lat": 46.42186, "lon": 13.43446}, {"n": 99, "color": "black", "px": [301, 309], "lat": 46.41628, "lon": 13.45548}, {"n": 100, "color": "blue", "px": [313, 301], "lat": 46.42866, "lon": 13.4827}, {"n": 101, "color": "red", "px": [326, 303], "lat": 46.42446, "lon": 13.51291}, {"n": 102, "color": "red", "px": [331, 289], "lat": 46.44722, "lon": 13.52353}, {"n": 103, "color": "red", "px": [326, 273], "lat": 46.47398, "lon": 13.51089}, {"n": 104, "color": "red", "px": [317, 288], "lat": 46.44984, "lon": 13.49108}, {"n": 105, "color": "red", "px": [285, 274], "lat": 46.47516, "lon": 13.41611}, {"n": 106, "color": "black", "px": [306, 293], "lat": 46.44235, "lon": 13.46597}, {"n": 107, "color": "black", "px": [293, 293], "lat": 46.44324, "lon": 13.4359}, {"n": 108, "color": "blue", "px": [292, 223], "lat": 46.55885, "lon": 13.42888}, {"n": 109, "color": "blue", "px": [388, 194], "lat": 46.60009, "lon": 13.649}, {"n": 114, "color": "blue", "px": [713, 47], "lat": 46.76567, "lon": 14.554}, {"n": 115, "color": "blue", "px": [483, 62], "lat": 46.81139, "lon": 13.85989}, {"n": 116, "color": "blue", "px": [432, 18], "lat": 46.88754, "lon": 13.73895}, {"n": 117, "color": "blue", "px": [402, 11], "lat": 46.90116, "lon": 13.66909}, {"n": 118, "color": "blue", "px": [406, 46], "lat": 46.84312, "lon": 13.68069}, {"n": 127, "color": "blue", "px": [277, 26], "lat": 46.88503, "lon": 13.38094}, {"n": 128, "color": "blue", "px": [258, 21], "lat": 46.8946, "lon": 13.33665}];
 const COLORS = {blue:'#1f78b4', red:'#c8323c', black:'#2b2b2b'};
 const MONTHS = ['Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const GRADE_EN = {L:'easy', N:'moderate', P:'fairly difficult', T:'difficult', Z:'very difficult', I:'extremely difficult'};
+const gradeTxt = g => `<b>${esc(g)}</b> <span class="muted">${GRADE_EN[g[0]]}</span>`;
+const hm = m => m == null ? '' : `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')} h`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const map = L.map('map').setView([46.45, 13.95], 9);
@@ -98,20 +105,26 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const layer = L.layerGroup().addTo(map);
 const markerObjs = {};
+const TOURS_BY_MARKER = n => TOURS.filter(t => t.marker === n);
+const DRIVE = Object.fromEntries(MARKERS.filter(m => m.Distance != null).map(m => [m.n, m.Distance]));
 for (const m of MARKERS) {
   const size = m.n < 100 ? 26 : 30;
   const icon = L.divIcon({className: '', iconSize: [size, size], iconAnchor: [size/2, size/2],
     html: `<div class="pin${m.note ? ' unsure' : ''}" style="background:${COLORS[m.color]};width:${size}px;height:${size}px;line-height:${size-4}px">${m.n}</div>`});
-  markerObjs[m.n] = L.marker([m.lat, m.lon], {icon}).bindTooltip('#' + m.n);
+  const names = TOURS_BY_MARKER(m.n);
+  const tip = names.length ? esc(names[0].name) + (names.length > 1 ? ` <span class="muted">+${names.length - 1} variant${names.length > 2 ? 's' : ''}</span>` : '') : '#' + m.n;
+  markerObjs[m.n] = L.marker([m.lat, m.lon], {icon}).bindTooltip(tip);
 }
 TOURS.forEach(t => { t.onmap = t.marker in markerObjs; t.num = parseFloat(t.id) + (/[a-z]$/.test(t.id) ? (t.id.charCodeAt(t.id.length-1) - 96) / 10 : 0);
-                     t.m0 = MONTHS.indexOf(t.months[0]); });
+                     t.m0 = MONTHS.indexOf(t.months[0]);
+                     t.drive = t.onmap && t.marker in DRIVE ? DRIVE[t.marker] : null; });
 
 function popupFor(n, tours) {
   const m = MARKERS.find(x => x.n === n);
-  const rows = tours.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.name)}</td><td>${t.altitude_m} m</td><td>+${t.ascent_m} m</td><td>${t.time} h</td><td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td></tr>`).join('');
+  const rows = tours.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.name)}</td><td>${t.altitude_m} m</td><td>+${t.ascent_m} m</td><td>${t.time} h</td><td>${gradeTxt(t.grade)}</td><td>${esc(t.period)}</td></tr>`).join('');
   const yr = `https://www.yr.no/en/forecast/daily-table/${m.lat.toFixed(4)},${m.lon.toFixed(4)}`;
-  return `<table>${rows}</table><a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
+  const drive = m.Distance != null ? `Drive from Zagreb: ~${hm(m.Distance)} &middot; ` : '';
+  return `<table>${rows}</table>${drive}<a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
 }
 
 let sortKey = 'num', sortAsc = true;
@@ -122,25 +135,26 @@ function filtered() {
   const grade = document.getElementById('fGrade').value;
   const asc = +document.getElementById('fAscent').value || Infinity;
   const time = +document.getElementById('fTime').value || Infinity;
+  const drive = +document.getElementById('fDrive').value || Infinity;
   const colors = [...document.querySelectorAll('.fColor:checked')].map(c => c.value);
   const onMap = document.getElementById('fOnMap').checked;
   return TOURS.filter(t => (!q || t.name.toLowerCase().includes(q) || t.id.toLowerCase() === q)
     && (!region || t.region === region) && (!month || t.months.includes(month))
     && (!grade || t.rank <= +grade) && t.ascent_m <= asc && t.time_h <= time
-    && colors.includes(t.color) && (!onMap || t.onmap));
+    && colors.includes(t.color) && (!onMap || t.onmap) && (drive === Infinity || (t.drive != null && t.drive <= drive)));
 }
 
 function apply() {
   const list = filtered();
   list.sort((a, b) => { const x = a[sortKey], y = b[sortKey];
-    const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return (sortAsc ? c : -c) || a.num - b.num; });
+    const c = x == null ? (y == null ? 0 : 1) : y == null ? -1 : typeof x === 'string' ? x.localeCompare(y) : x - y; return (sortAsc ? c : -c) || a.num - b.num; });
   document.querySelector('#tourTable tbody').innerHTML = list.map(t => {
     const loc = t.onmap ? MARKERS.find(m => m.n === t.marker) : null;
     const links = loc ? `<a href="https://www.yr.no/en/forecast/daily-table/${loc.lat.toFixed(4)},${loc.lon.toFixed(4)}" target="_blank">Yr</a> ` : '';
     return `<tr class="${t.onmap ? 'onmap' : ''}" data-m="${t.marker}"><td>${esc(t.id)}</td>`
       + `<td><span class="dot" style="background:${COLORS[t.color]}"></span>${esc(t.name)}${t.onmap ? '' : ' <span class="muted">(not on map)</span>'}</td>`
       + `<td>${esc(t.region.replace(/^\d+ /, ''))}</td><td>${t.altitude_m} m</td><td>${t.ascent_m} m</td><td>${t.time} h</td>`
-      + `<td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td>`
+      + `<td>${gradeTxt(t.grade)}</td><td>${esc(t.period)}</td><td>${hm(t.drive)}</td>`
       + `<td>${links}<a href="https://www.google.com/maps/search/${encodeURIComponent(t.name.split(' (')[0] + ' ' + (t.marker >= 110 ? 'Austria' : ''))}" target="_blank">Search</a></td></tr>`;
   }).join('');
   layer.clearLayers();

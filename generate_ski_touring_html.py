@@ -16,6 +16,7 @@ import json
 from datetime import datetime, timedelta
 
 import numpy as np
+import requests
 
 SPINE_X = 522  # book spine in the photo: left page x < SPINE_X
 
@@ -114,6 +115,9 @@ details li { margin:3px 0; }
     <label>Max grade<select id="fGrade" onchange="apply()"><option value="">Any grade</option>__GRADES__</select></label>
     <label>Max ascent<select id="fAscent" onchange="apply()"><option value="">Any</option>
       <option>600</option><option>800</option><option>1000</option><option>1200</option><option>1500</option></select></label>
+    <label>Max drive from Zagreb<select id="fDrive" onchange="apply()"><option value="">Any</option>
+      <option value="90">1:30 h</option><option value="120">2:00 h</option><option value="150">2:30 h</option>
+      <option value="180">3:00 h</option><option value="240">4:00 h</option><option value="300">5:00 h</option></select></label>
     <label>Max time<select id="fTime" onchange="apply()"><option value="">Any</option>
       <option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option><option value="5">5 h</option></select></label>
   </div>
@@ -127,7 +131,8 @@ details li { margin:3px 0; }
   <details>
     <summary>How to read this</summary>
     <ul>
-      <li><b>Grade</b> (book's <i>ocena</i>), from easiest to hardest: L, N, P, T, Z, I, each with &minus;/+. The marker colour follows it: blue = L/N&minus;, red = N/N+, black = P&minus; and harder.</li>
+      <li><b>Grade</b> (book's <i>ocena</i>), from easiest to hardest: L <i>lahko</i> = easy, N = moderate, P = fairly difficult, T <i>težko</i> = difficult, Z <i>zelo težko</i> = very difficult, I = extremely difficult, each with &minus;/+. This looks like the French ski-touring scale (F, PD, AD, D, TD, ED) in Slovenian; the English words are our reading, not the book's. The marker colour follows it: blue = L/N&minus;, red = N/N+, black = P&minus; and harder.</li>
+      <li><b>Drive</b> = approximate driving time from Zagreb to the marker (OSRM router, same as the climbing/skiing tables). Tours without a marker have none and are hidden when that filter is set.</li>
       <li><b>Height</b> = top of the tour, <b>ascent</b> = height gain, <b>time</b> = ascent time (h:mm), <b>season</b> = best period in the book.</li>
       <li>Variants such as 5a or 13b start from the same area and share the marker of the main tour.</li>
       <li>Marker positions were read from a photo of the book's overview map, so they are approximate (about 2&ndash;4&nbsp;km). Dashed yellow border = uncertain. Tours 1&ndash;3 are south of the map's edge. Tours 110&ndash;113, 119&ndash;126 and 129&ndash;143 (Austria, Monte Coglians) were outside the photo and have no marker.</li>
@@ -142,7 +147,7 @@ details li { margin:3px 0; }
 <div class="table-wrapper">
 <table class="myTable" id="tourTable">
 <thead><tr><th data-k="num">#</th><th data-k="name">Tour</th><th data-k="region">Area</th><th data-k="altitude_m">Height</th>
-<th data-k="ascent_m">Ascent</th><th data-k="time_h">Time</th><th data-k="rank">Grade</th><th data-k="m0">Season</th><th>Links</th></tr></thead>
+<th data-k="ascent_m">Ascent</th><th data-k="time_h">Time</th><th data-k="rank">Grade</th><th data-k="m0">Season</th><th data-k="drive">Drive</th><th>Links</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -151,6 +156,9 @@ const TOURS = __TOURS__;
 const MARKERS = __MARKERS__;
 const COLORS = {blue:'#1f78b4', red:'#c8323c', black:'#2b2b2b'};
 const MONTHS = ['Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const GRADE_EN = {L:'easy', N:'moderate', P:'fairly difficult', T:'difficult', Z:'very difficult', I:'extremely difficult'};
+const gradeTxt = g => `<b>${esc(g)}</b> <span class="muted">${GRADE_EN[g[0]]}</span>`;
+const hm = m => m == null ? '' : `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')} h`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const map = L.map('map').setView([46.45, 13.95], 9);
@@ -158,20 +166,26 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const layer = L.layerGroup().addTo(map);
 const markerObjs = {};
+const TOURS_BY_MARKER = n => TOURS.filter(t => t.marker === n);
+const DRIVE = Object.fromEntries(MARKERS.filter(m => m.Distance != null).map(m => [m.n, m.Distance]));
 for (const m of MARKERS) {
   const size = m.n < 100 ? 26 : 30;
   const icon = L.divIcon({className: '', iconSize: [size, size], iconAnchor: [size/2, size/2],
     html: `<div class="pin${m.note ? ' unsure' : ''}" style="background:${COLORS[m.color]};width:${size}px;height:${size}px;line-height:${size-4}px">${m.n}</div>`});
-  markerObjs[m.n] = L.marker([m.lat, m.lon], {icon}).bindTooltip('#' + m.n);
+  const names = TOURS_BY_MARKER(m.n);
+  const tip = names.length ? esc(names[0].name) + (names.length > 1 ? ` <span class="muted">+${names.length - 1} variant${names.length > 2 ? 's' : ''}</span>` : '') : '#' + m.n;
+  markerObjs[m.n] = L.marker([m.lat, m.lon], {icon}).bindTooltip(tip);
 }
 TOURS.forEach(t => { t.onmap = t.marker in markerObjs; t.num = parseFloat(t.id) + (/[a-z]$/.test(t.id) ? (t.id.charCodeAt(t.id.length-1) - 96) / 10 : 0);
-                     t.m0 = MONTHS.indexOf(t.months[0]); });
+                     t.m0 = MONTHS.indexOf(t.months[0]);
+                     t.drive = t.onmap && t.marker in DRIVE ? DRIVE[t.marker] : null; });
 
 function popupFor(n, tours) {
   const m = MARKERS.find(x => x.n === n);
-  const rows = tours.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.name)}</td><td>${t.altitude_m} m</td><td>+${t.ascent_m} m</td><td>${t.time} h</td><td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td></tr>`).join('');
+  const rows = tours.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.name)}</td><td>${t.altitude_m} m</td><td>+${t.ascent_m} m</td><td>${t.time} h</td><td>${gradeTxt(t.grade)}</td><td>${esc(t.period)}</td></tr>`).join('');
   const yr = `https://www.yr.no/en/forecast/daily-table/${m.lat.toFixed(4)},${m.lon.toFixed(4)}`;
-  return `<table>${rows}</table><a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
+  const drive = m.Distance != null ? `Drive from Zagreb: ~${hm(m.Distance)} &middot; ` : '';
+  return `<table>${rows}</table>${drive}<a href="${yr}" target="_blank">Weather (yr.no)</a>` + (m.note ? `<br><i class="muted">${esc(m.note)}</i>` : '');
 }
 
 let sortKey = 'num', sortAsc = true;
@@ -182,25 +196,26 @@ function filtered() {
   const grade = document.getElementById('fGrade').value;
   const asc = +document.getElementById('fAscent').value || Infinity;
   const time = +document.getElementById('fTime').value || Infinity;
+  const drive = +document.getElementById('fDrive').value || Infinity;
   const colors = [...document.querySelectorAll('.fColor:checked')].map(c => c.value);
   const onMap = document.getElementById('fOnMap').checked;
   return TOURS.filter(t => (!q || t.name.toLowerCase().includes(q) || t.id.toLowerCase() === q)
     && (!region || t.region === region) && (!month || t.months.includes(month))
     && (!grade || t.rank <= +grade) && t.ascent_m <= asc && t.time_h <= time
-    && colors.includes(t.color) && (!onMap || t.onmap));
+    && colors.includes(t.color) && (!onMap || t.onmap) && (drive === Infinity || (t.drive != null && t.drive <= drive)));
 }
 
 function apply() {
   const list = filtered();
   list.sort((a, b) => { const x = a[sortKey], y = b[sortKey];
-    const c = typeof x === 'string' ? x.localeCompare(y) : x - y; return (sortAsc ? c : -c) || a.num - b.num; });
+    const c = x == null ? (y == null ? 0 : 1) : y == null ? -1 : typeof x === 'string' ? x.localeCompare(y) : x - y; return (sortAsc ? c : -c) || a.num - b.num; });
   document.querySelector('#tourTable tbody').innerHTML = list.map(t => {
     const loc = t.onmap ? MARKERS.find(m => m.n === t.marker) : null;
     const links = loc ? `<a href="https://www.yr.no/en/forecast/daily-table/${loc.lat.toFixed(4)},${loc.lon.toFixed(4)}" target="_blank">Yr</a> ` : '';
     return `<tr class="${t.onmap ? 'onmap' : ''}" data-m="${t.marker}"><td>${esc(t.id)}</td>`
       + `<td><span class="dot" style="background:${COLORS[t.color]}"></span>${esc(t.name)}${t.onmap ? '' : ' <span class="muted">(not on map)</span>'}</td>`
       + `<td>${esc(t.region.replace(/^\d+ /, ''))}</td><td>${t.altitude_m} m</td><td>${t.ascent_m} m</td><td>${t.time} h</td>`
-      + `<td><b>${esc(t.grade)}</b></td><td>${esc(t.period)}</td>`
+      + `<td>${gradeTxt(t.grade)}</td><td>${esc(t.period)}</td><td>${hm(t.drive)}</td>`
       + `<td>${links}<a href="https://www.google.com/maps/search/${encodeURIComponent(t.name.split(' (')[0] + ' ' + (t.marker >= 110 ? 'Austria' : ''))}" target="_blank">Search</a></td></tr>`;
   }).join('');
   layer.clearLayers();
@@ -232,6 +247,31 @@ apply();
 """
 
 GRADE_LETTERS = 'LNPTZI'
+GRADE_EN = {'L': 'easy', 'N': 'moderate', 'P': 'fairly difficult', 'T': 'difficult', 'Z': 'very difficult', 'I': 'extremely difficult'}
+ZAGREB = '15.957378573800682,45.789809813280925'  # same start point as the crag/ski tables
+
+
+def add_drive_times(locations_file, data, markers):
+    """Driving minutes from Zagreb per marker, via OSRM (one table request),
+    cached in the locations file like the 'Distance' of the other location files."""
+    todo = [m for m in markers if 'Distance' not in m]
+    cached = {p['n']: p for p in data['points']}
+    for i in range(0, len(todo), 50):  # the public OSRM server caps table size
+        batch = todo[i:i + 50]
+        coords = ';'.join([ZAGREB] + [f"{m['lon']},{m['lat']}" for m in batch])
+        try:
+            r = requests.get(f'http://router.project-osrm.org/table/v1/driving/{coords}?sources=0', timeout=60)
+            durations = r.json()['durations'][0][1:]
+        except Exception as e:
+            print(f'[ski touring] drive times failed, keeping the page without them: {type(e).__name__}')
+            break
+        for m, d in zip(batch, durations):
+            if d is not None:
+                m['Distance'] = cached[m['n']]['Distance'] = round(d / 60, 1)
+    if any('Distance' in m for m in todo):
+        with open(locations_file, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    return markers
 
 
 def grade_rank(g):
@@ -259,7 +299,7 @@ def build_page(tours, markers, html_filename):
             .replace('__UPDATED__', (datetime.now() + timedelta(hours=2)).strftime('%d/%m/%Y %H:%M'))
             .replace('__REGIONS__', ''.join(f'<option value="{r}">{r.split(" ", 1)[1]}</option>' for r in regions))
             .replace('__MONTHS__', ''.join(f'<option>{m}</option>' for m in months))
-            .replace('__GRADES__', ''.join(f'<option value="{grade_rank(g)}">{g}</option>' for g in grades))
+            .replace('__GRADES__', ''.join(f'<option value="{grade_rank(g)}">{g} ({GRADE_EN[g[0]]})</option>' for g in grades))
             .replace('__TOURS__', json.dumps(tours, ensure_ascii=False))
             .replace('__MARKERS__', json.dumps(markers, ensure_ascii=False)))
     with open(html_filename, 'w', encoding='utf-8') as f:
@@ -268,7 +308,9 @@ def build_page(tours, markers, html_filename):
 
 def run():
     with open('ski-touring-locations.json', encoding='utf-8') as f:
-        markers = georeference(json.load(f)['points'])
+        data = json.load(f)
+    markers = georeference([dict(p) for p in data['points']])
+    add_drive_times('ski-touring-locations.json', data, markers)
     with open('ski-touring-tours.json', encoding='utf-8') as f:
         tours = json.load(f)['tours']
     build_page(tours, markers, 'build_outputs_folder/ski_touring.html')
