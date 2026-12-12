@@ -12,7 +12,8 @@
       "location": [
         45.5886,
         14.4383
-      ]
+      ],
+      "avalanche_region": "SI-16"
     },
     {
       "n": 2,
@@ -25,7 +26,8 @@
       "location": [
         45.5975,
         14.447
-      ]
+      ],
+      "avalanche_region": "SI-16"
     },
     {
       "n": 3,
@@ -38,7 +40,8 @@
       "location": [
         45.946,
         14.065
-      ]
+      ],
+      "avalanche_region": "SI-13"
     },
     {
       "n": 4,
@@ -46,7 +49,8 @@
       "px": [
         557,
         459
-      ]
+      ],
+      "avalanche_region": "SI-11"
     },
     {
       "n": 5,
@@ -54,7 +58,8 @@
       "px": [
         546,
         418
-      ]
+      ],
+      "avalanche_region": "SI-8"
     },
     {
       "n": 6,
@@ -62,7 +67,8 @@
       "px": [
         517,
         457
-      ]
+      ],
+      "avalanche_region": "SI-11"
     },
     {
       "n": 7,
@@ -70,7 +76,8 @@
       "px": [
         521,
         438
-      ]
+      ],
+      "avalanche_region": "SI-11"
     },
     {
       "n": 8,
@@ -78,7 +85,8 @@
       "px": [
         813,
         347
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 9,
@@ -86,7 +94,8 @@
       "px": [
         802,
         362
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 10,
@@ -94,7 +103,8 @@
       "px": [
         763,
         317
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 11,
@@ -102,7 +112,8 @@
       "px": [
         783,
         322
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 12,
@@ -110,7 +121,8 @@
       "px": [
         802,
         289
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 13,
@@ -118,7 +130,8 @@
       "px": [
         744,
         313
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 14,
@@ -126,7 +139,8 @@
       "px": [
         752,
         324
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 15,
@@ -134,7 +148,8 @@
       "px": [
         738,
         323
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 16,
@@ -142,7 +157,8 @@
       "px": [
         725,
         321
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 17,
@@ -150,7 +166,8 @@
       "px": [
         737,
         337
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 18,
@@ -158,7 +175,8 @@
       "px": [
         721,
         308
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 19,
@@ -166,7 +184,8 @@
       "px": [
         733,
         305
-      ]
+      ],
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 20,
@@ -174,7 +193,8 @@
       "px": [
         723,
         296
-      ]
+      ],
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 21,
@@ -182,7 +202,8 @@
       "px": [
         671,
         332
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 22,
@@ -190,7 +211,8 @@
       "px": [
         602,
         323
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 23,
@@ -198,7 +220,8 @@
       "px": [
         793,
         234
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 24,
@@ -206,7 +229,8 @@
       "px": [
         778,
         265
-      ]
+      ],
+      "avalanche_region": "SI-4"
     },
     {
       "n": 25,
@@ -214,7 +238,8 @@
       "px": [
         686,
         244
-      ]
+      ],
+      "avalanche_region": "AT-02-19"
     },
     {
       "n": 26,
@@ -222,7 +247,8 @@
       "px": [
         668,
         315
-      ]
+      ],
+      "avalanche_region": "SI-3"
     },
     {
       "n": 27,
@@ -230,7 +256,8 @@
       "px": [
         667,
         275
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 28,
@@ -238,7 +265,8 @@
       "px": [
         646,
         279
-      ]
+      ],
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 29,
@@ -246,7 +274,8 @@
       "px": [
         622,
         294
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 30,
@@ -255,7 +284,8 @@
         619,
         283
       ],
-      "note": "No tour 30 in the tour table"
+      "note": "No tour 30 in the tour table",
+      "avalanche_region": "SI-2"
     },
     {
       "n": 31,
@@ -263,7 +293,8 @@
       "px": [
         594,
         289
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 32,
@@ -271,7 +302,8 @@
       "px": [
         594,
         301
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 33,
@@ -279,7 +311,8 @@
       "px": [
         584,
         293
-      ]
+      ],
+      "avalanche_region": "SI-2"
     },
     {
       "n": 34,
@@ -287,7 +320,8 @@
       "px": [
         583,
         281
-      ]
+      ],
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 35,
@@ -295,7 +329,8 @@
       "px": [
         571,
         286
-      ]
+      ],
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 36,
@@ -303,7 +338,8 @@
       "px": [
         571,
         297
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 37,
@@ -311,7 +347,8 @@
       "px": [
         567,
         275
-      ]
+      ],
+      "avalanche_region": "AT-02-18"
     },
     {
       "n": 38,
@@ -319,7 +356,8 @@
       "px": [
         551,
         285
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 39,
@@ -327,7 +365,8 @@
       "px": [
         536,
         276
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 40,
@@ -335,7 +374,8 @@
       "px": [
         527,
         277
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 41,
@@ -344,7 +384,8 @@
         520,
         276
       ],
-      "note": "Mostly hidden behind 40 on the map photo: colour taken from the tour table (N-)"
+      "note": "Mostly hidden behind 40 on the map photo: colour taken from the tour table (N-)",
+      "avalanche_region": "SI-1"
     },
     {
       "n": 42,
@@ -352,7 +393,8 @@
       "px": [
         513,
         275
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 43,
@@ -360,7 +402,8 @@
       "px": [
         506,
         266
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 44,
@@ -368,7 +411,8 @@
       "px": [
         493,
         257
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 45,
@@ -376,7 +420,8 @@
       "px": [
         483,
         251
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 46,
@@ -384,7 +429,8 @@
       "px": [
         460,
         251
-      ]
+      ],
+      "avalanche_region": "SI-1"
     },
     {
       "n": 47,
@@ -392,7 +438,8 @@
       "px": [
         499,
         317
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 48,
@@ -400,7 +447,8 @@
       "px": [
         497,
         326
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 49,
@@ -408,7 +456,8 @@
       "px": [
         492,
         334
-      ]
+      ],
+      "avalanche_region": "SI-8"
     },
     {
       "n": 50,
@@ -416,7 +465,8 @@
       "px": [
         489,
         352
-      ]
+      ],
+      "avalanche_region": "SI-8"
     },
     {
       "n": 51,
@@ -424,7 +474,8 @@
       "px": [
         486,
         341
-      ]
+      ],
+      "avalanche_region": "SI-8"
     },
     {
       "n": 52,
@@ -432,7 +483,8 @@
       "px": [
         518,
         419
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 53,
@@ -441,7 +493,8 @@
         499,
         422
       ],
-      "note": "Blue on the map, although the tour table grade suggests otherwise"
+      "note": "Blue on the map, although the tour table grade suggests otherwise",
+      "avalanche_region": "SI-10"
     },
     {
       "n": 54,
@@ -449,7 +502,8 @@
       "px": [
         484,
         423
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 55,
@@ -457,7 +511,8 @@
       "px": [
         433,
         401
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 56,
@@ -465,7 +520,8 @@
       "px": [
         391,
         384
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 57,
@@ -473,7 +529,8 @@
       "px": [
         417,
         381
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 58,
@@ -481,7 +538,8 @@
       "px": [
         420,
         363
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 59,
@@ -489,7 +547,8 @@
       "px": [
         448,
         357
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 60,
@@ -497,7 +556,8 @@
       "px": [
         465,
         351
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 61,
@@ -505,7 +565,8 @@
       "px": [
         436,
         371
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 62,
@@ -513,7 +574,8 @@
       "px": [
         468,
         339
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 63,
@@ -521,7 +583,8 @@
       "px": [
         457,
         335
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 64,
@@ -529,7 +592,8 @@
       "px": [
         472,
         328
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 65,
@@ -537,7 +601,8 @@
       "px": [
         481,
         326
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 66,
@@ -545,7 +610,8 @@
       "px": [
         482,
         315
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 67,
@@ -553,7 +619,8 @@
       "px": [
         472,
         316
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 68,
@@ -561,7 +628,8 @@
       "px": [
         448,
         320
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 69,
@@ -569,7 +637,8 @@
       "px": [
         454,
         307
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 70,
@@ -577,7 +646,8 @@
       "px": [
         465,
         302
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 71,
@@ -585,7 +655,8 @@
       "px": [
         475,
         287
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 72,
@@ -593,7 +664,8 @@
       "px": [
         465,
         286
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 73,
@@ -601,7 +673,8 @@
       "px": [
         455,
         290
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 74,
@@ -609,7 +682,8 @@
       "px": [
         446,
         297
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 75,
@@ -617,7 +691,8 @@
       "px": [
         427,
         299
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 76,
@@ -626,7 +701,8 @@
         428,
         284
       ],
-      "note": "Blue on the map, although the tour table grade suggests otherwise"
+      "note": "Blue on the map, although the tour table grade suggests otherwise",
+      "avalanche_region": "SI-7"
     },
     {
       "n": 77,
@@ -634,7 +710,8 @@
       "px": [
         419,
         293
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 78,
@@ -642,7 +719,8 @@
       "px": [
         412,
         303
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 79,
@@ -650,7 +728,8 @@
       "px": [
         398,
         305
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 80,
@@ -658,7 +737,8 @@
       "px": [
         399,
         292
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 81,
@@ -666,7 +746,8 @@
       "px": [
         389,
         278
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 82,
@@ -674,7 +755,8 @@
       "px": [
         404,
         397
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 83,
@@ -682,7 +764,8 @@
       "px": [
         390,
         397
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 84,
@@ -690,7 +773,8 @@
       "px": [
         359,
         385
-      ]
+      ],
+      "avalanche_region": "SI-10"
     },
     {
       "n": 85,
@@ -698,7 +782,8 @@
       "px": [
         426,
         341
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 86,
@@ -706,7 +791,8 @@
       "px": [
         454,
         347
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 87,
@@ -714,7 +800,8 @@
       "px": [
         437,
         306
-      ]
+      ],
+      "avalanche_region": "SI-7"
     },
     {
       "n": 88,
@@ -722,7 +809,8 @@
       "px": [
         387,
         288
-      ]
+      ],
+      "avalanche_region": "SI-6"
     },
     {
       "n": 89,
@@ -730,7 +818,8 @@
       "px": [
         370,
         288
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 90,
@@ -738,7 +827,8 @@
       "px": [
         297,
         396
-      ]
+      ],
+      "avalanche_region": "SI-9"
     },
     {
       "n": 91,
@@ -746,7 +836,8 @@
       "px": [
         285,
         355
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 92,
@@ -754,7 +845,8 @@
       "px": [
         304,
         349
-      ]
+      ],
+      "avalanche_region": "SI-6"
     },
     {
       "n": 93,
@@ -762,7 +854,8 @@
       "px": [
         287,
         335
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 94,
@@ -770,7 +863,8 @@
       "px": [
         302,
         331
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 95,
@@ -778,7 +872,8 @@
       "px": [
         317,
         327
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 96,
@@ -786,7 +881,8 @@
       "px": [
         272,
         306
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 97,
@@ -794,7 +890,8 @@
       "px": [
         283,
         299
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 98,
@@ -802,7 +899,8 @@
       "px": [
         292,
         306
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 99,
@@ -810,7 +908,8 @@
       "px": [
         301,
         309
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-04"
     },
     {
       "n": 100,
@@ -818,7 +917,8 @@
       "px": [
         313,
         301
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 101,
@@ -826,7 +926,8 @@
       "px": [
         326,
         303
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 102,
@@ -834,7 +935,8 @@
       "px": [
         331,
         289
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 103,
@@ -842,7 +944,8 @@
       "px": [
         326,
         273
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 104,
@@ -850,7 +953,8 @@
       "px": [
         317,
         288
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 105,
@@ -858,7 +962,8 @@
       "px": [
         285,
         274
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 106,
@@ -866,7 +971,8 @@
       "px": [
         306,
         293
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 107,
@@ -874,7 +980,8 @@
       "px": [
         293,
         293
-      ]
+      ],
+      "avalanche_region": "IT-36-UD-03"
     },
     {
       "n": 108,
@@ -882,7 +989,8 @@
       "px": [
         292,
         223
-      ]
+      ],
+      "avalanche_region": "AT-02-16"
     },
     {
       "n": 109,
@@ -890,7 +998,8 @@
       "px": [
         388,
         194
-      ]
+      ],
+      "avalanche_region": "AT-02-13"
     },
     {
       "n": 114,
@@ -898,7 +1007,8 @@
       "px": [
         713,
         47
-      ]
+      ],
+      "avalanche_region": "AT-02-06-02"
     },
     {
       "n": 115,
@@ -906,7 +1016,8 @@
       "px": [
         483,
         62
-      ]
+      ],
+      "avalanche_region": "AT-02-05-02"
     },
     {
       "n": 116,
@@ -914,7 +1025,8 @@
       "px": [
         432,
         18
-      ]
+      ],
+      "avalanche_region": "AT-06-18-03"
     },
     {
       "n": 117,
@@ -922,7 +1034,8 @@
       "px": [
         402,
         11
-      ]
+      ],
+      "avalanche_region": "AT-02-04-01"
     },
     {
       "n": 118,
@@ -930,7 +1043,8 @@
       "px": [
         406,
         46
-      ]
+      ],
+      "avalanche_region": "AT-02-04-01"
     },
     {
       "n": 127,
@@ -938,7 +1052,8 @@
       "px": [
         277,
         26
-      ]
+      ],
+      "avalanche_region": "AT-02-03-01-02"
     },
     {
       "n": 128,
@@ -946,7 +1061,8 @@
       "px": [
         258,
         21
-      ]
+      ],
+      "avalanche_region": "AT-02-03-01-02"
     }
   ]
 }
