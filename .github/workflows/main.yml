@@ -9,6 +9,8 @@ on:
   # Avoid the top of the hour - GitHub Actions documents that exact-hour
   # schedules are more likely to be delayed or dropped under high load.
     - cron:  '7 12 * * *'
+  # Ski touring page only, after the avalanche services publish the next day's bulletin (~16:00-17:00 UTC)
+    - cron:  '7 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,8 +35,10 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: execute py script
         run: |
-          python generate_crag_weather_html.py
-          python generate_dryness_html.py || echo "dryness page failed, keeping previous version"
+          if [ "${{ github.event.schedule }}" != "7 17 * * *" ]; then
+            python generate_crag_weather_html.py
+            python generate_dryness_html.py || echo "dryness page failed, keeping previous version"
+          fi
           python generate_ski_touring_html.py || echo "ski touring page failed, keeping previous version"
           date > generated.txt
           git config user.name github-actions
